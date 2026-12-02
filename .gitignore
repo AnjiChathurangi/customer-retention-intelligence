@@ -1,0 +1,54 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Generated datasets
+data/processed/*
+
+# Trained model artifacts
+models/*
+!models/.gitkeep
+
+# MLflow experiment artifacts
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+
+# Raw datasets
+data/raw/*
+!data/raw/README.md
+
+
+#88BE4B93FBE0CC83421AF1C503794C97C342ECA914C1576DB7C276E61D61358A
