@@ -9,7 +9,7 @@ Develop a reproducible, end-to-end customer retention intelligence platform that
 | Phase | Development Stage | Status |
 |---|---|---|
 | 01 | Business Problem and Project Planning | Completed |
-| 02 | Environment Setup and Data Acquisition | In Progress |
+| 02 | Environment Setup and Data Acquisition | Completed |
 | 03 | Data Understanding and Quality Assessment | Pending |
 | 04 | Exploratory Data Analysis | Pending |
 | 05 | Preprocessing and Feature Engineering | Pending |
@@ -42,18 +42,18 @@ Develop a reproducible, end-to-end customer retention intelligence platform that
 
 ### Completed Activities
 
-- [x] Environment verification
-- [x] Project directory creation
-- [x] Python virtual environment configuration
-- [x] Dependency management
-- [x] Initial library installation
-- [x] Project folder structure creation
-- [x] Git ignore configuration
-- [x] Git repository initialization
-- [x] Dataset acquisition
-- [x] Jupyter notebook configuration
-- [ ] Initial project documentation
-- [ ] GitHub repository creation and first commit
+- Environment verification
+- Project directory creation
+- Python virtual environment configuration
+- Dependency management
+- Initial library installation
+- Project folder structure creation
+- Git ignore configuration
+- Git repository initialization
+- Dataset acquisition
+- Jupyter notebook configuration
+- Initial project documentation
+- GitHub repository creation and first commit
 
 ## Technical Decisions
 
