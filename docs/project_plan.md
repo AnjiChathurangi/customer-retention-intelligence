@@ -27,8 +27,6 @@ Develop a reproducible, end-to-end customer retention intelligence platform that
 
 ## Phase 01 — Business Problem and Project Planning
 
-### Completed Activities
-
 - Defined the business problem.
 - Selected the telecommunications domain.
 - Identified customer churn as a binary classification problem.
@@ -39,8 +37,6 @@ Develop a reproducible, end-to-end customer retention intelligence platform that
 - Defined the proposed technology stack.
 
 ## Phase 02 — Environment Setup and Data Acquisition
-
-### Completed Activities
 
 - Environment verification
 - Project directory creation
@@ -83,8 +79,17 @@ Develop a reproducible, end-to-end customer retention intelligence platform that
 - Distinguish model explanations from causal conclusions.
 - Maintain reproducible experiment records.
 
-## Next Development Stage
+### Phase 03 — Data Understanding and Quality Assessment
 
-Phase 03 — Data Understanding and Quality Assessment
-
-Inspect the dataset schema, data types, missing values, duplicate records, invalid values, categorical variables and potential data quality issues.
+- Dataset schema and feature understanding
+- Data types and variable classification
+- Missing values and hidden missing values
+- uplicate records and identifier validation
+- Categorical consistency checks
+- Numerical statistical summaries
+- Business validation rules
+- Outlier identification
+- Target variable and class imbalance
+- Potential data leakage assessment
+- Reusable data validation module
+- Data quality report and GitHub commit
