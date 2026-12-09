@@ -118,6 +118,7 @@ Phase 04: Exploratory Data Analysis
 - [Project Development Plan](docs/project_plan.md)
 - [Dataset Information](data/raw/README.md)
 - [Data Quality Assessment Report](reports/data_quality_report.md)
+- [Exploratory Data Analysis Report](reports/exploratory_analysis_report.md)
 
 ## Limitations
 

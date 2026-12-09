@@ -1,0 +1,5 @@
+CustomerSegment,total_customers,churned_customers,churn_rate,retained_customers,average_monthly_charge,total_monthly_charges,churned_monthly_charges
+Early-stage monthly customers,1594,814,51.06649937264742,780,58.28594730238394,92907.8,54929.0
+Established monthly customers,1508,512,33.95225464190981,996,75.17039124668435,113356.95,42599.85
+Annual contract customers,1173,130,11.082693947144074,1043,65.49757033248082,76828.65,11075.0
+Two-year contract customers,1359,39,2.869757174392936,1320,60.86975717439294,82722.0,3312.1

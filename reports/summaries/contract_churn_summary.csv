@@ -1,0 +1,4 @@
+Contract,total_customers,churned_customers,churn_rate,retained_customers
+Month-to-month,3102,1326,42.74661508704062,1776
+One year,1173,130,11.082693947144074,1043
+Two year,1359,39,2.869757174392936,1320

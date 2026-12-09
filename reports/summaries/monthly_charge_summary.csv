@@ -1,0 +1,5 @@
+MonthlyChargeGroup,total_customers,churned_customers,churn_rate,retained_customers
+High,1406,520,36.98435277382646,886
+Very High,1406,468,33.285917496443815,938
+Medium,1413,353,24.982307147912245,1060
+Low,1409,154,10.929737402413059,1255

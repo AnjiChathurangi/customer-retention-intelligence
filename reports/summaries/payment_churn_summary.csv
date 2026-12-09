@@ -1,0 +1,5 @@
+PaymentMethod,total_customers,churned_customers,churn_rate,retained_customers
+Electronic check,1891,865,45.742993125330514,1026
+Mailed check,1286,248,19.284603421461895,1038
+Bank transfer (automatic),1244,201,16.157556270096464,1043
+Credit card (automatic),1213,181,14.921681780708987,1032
