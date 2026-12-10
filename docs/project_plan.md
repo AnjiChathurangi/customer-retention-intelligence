@@ -94,4 +94,48 @@ Develop a reproducible, end-to-end customer retention intelligence platform that
 - Reusable data validation module
 - Data quality report and GitHub commit
 
+## Phase 04 — Exploratory Data Analysis
+
+- Stratified train-test splitting
+- Dataset partition integrity validation
+- Training and testing class distribution analysis
+- Training dataset preparation for exploratory analysis
+- Target variable distribution analysis
+- Numerical feature distribution analysis
+- Categorical feature distribution analysis
+- Univariate and bivariate analysis
+- Customer tenure and churn analysis
+- Customer service subscription analysis
+- Contract and payment method analysis
+- Customer segmentation analysis
+- Reusable data visualization functions
+- Identification of churn-related patterns
+- Identification of feature engineering opportunities
+- EDA documentation and GitHub commit
+
+## Phase 05 — Preprocessing and Feature Engineering
+
+- Raw predictor feature configuration
+- Reusable customer data cleaning transformer
+- Conditional missing value imputation
+- Numerical and categorical input validation
+- Domain-specific feature engineering
+- Baseline and enhanced feature set creation
+- Centralized feature group configuration
+- Categorical one-hot encoding
+- Numerical standardization
+- Binary feature passthrough
+- Previously unseen category handling
+- ColumnTransformer integration
+- Reusable Scikit-learn preprocessing pipelines
+- Configurable numerical scaling
+- Fitted-state validation
+- Feature name propagation
+- Estimator cloning validation
+- Automated unit and integration testing using Pytest
+- Pipeline serialization and restoration using Joblib
+- Single-customer and batch inference validation
+- Data leakage prevention
+- Preprocessing technical documentation
+- Final validation and GitHub commit
 

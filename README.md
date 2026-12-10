@@ -108,10 +108,8 @@ Download the dataset according to the instructions in `data/raw/README.md`.
 - Phase 01: Business Problem and Project Planning
 - Phase 02: Environment Setup and Data Acquisition
 - Phase 03: Data Understanding and Quality Assessment
-
-### Next Phase
-
-Phase 04: Exploratory Data Analysis
+- Phase 04: Exploratory Data Analysis
+- Phase 04: Data Preprocessing and Feature Engineering
 
 ## Documentation
 
