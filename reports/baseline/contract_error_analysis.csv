@@ -1,0 +1,4 @@
+Contract,True Negative,False Positive,False Negative,True Positive,Total Customers,Actual Churners,Actual Non-Churners,False Negative Rate,False Positive Rate
+Month-to-month,1392,384,527,799,3102,1326,1776,0.3974358974358974,0.21621621621621623
+One year,1042,1,130,0,1173,130,1043,1.0,0.0009587727708533077
+Two year,1320,0,39,0,1359,39,1320,1.0,0.0

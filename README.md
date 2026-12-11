@@ -110,6 +110,8 @@ Download the dataset according to the instructions in `data/raw/README.md`.
 - Phase 03: Data Understanding and Quality Assessment
 - Phase 04: Exploratory Data Analysis
 - Phase 04: Data Preprocessing and Feature Engineering
+- Phase 05 — Preprocessing and Feature Engineering
+- Phase 06 — Baseline Machine Learning Models
 
 ## Documentation
 
@@ -117,6 +119,7 @@ Download the dataset according to the instructions in `data/raw/README.md`.
 - [Dataset Information](data/raw/README.md)
 - [Data Quality Assessment Report](reports/data_quality_report.md)
 - [Exploratory Data Analysis Report](reports/exploratory_analysis_report.md)
+- [Baseline Model Documentation](docs/baseline_models.md)
 
 ## Limitations
 

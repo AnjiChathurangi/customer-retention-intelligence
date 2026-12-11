@@ -1,0 +1,4 @@
+InternetService,True Negative,False Positive,False Negative,True Positive,Total Customers,Actual Churners,Actual Non-Churners,False Negative Rate,False Positive Rate
+DSL,1514,61,265,97,1937,362,1575,0.7320441988950276,0.03873015873015873
+Fiber optic,1114,324,343,702,2483,1045,1438,0.3282296650717703,0.22531293463143254
+No,1126,0,88,0,1214,88,1126,1.0,0.0

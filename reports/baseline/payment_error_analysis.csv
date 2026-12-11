@@ -1,0 +1,5 @@
+PaymentMethod,True Negative,False Positive,False Negative,True Positive,Total Customers,Actual Churners,Actual Non-Churners,False Negative Rate,False Positive Rate
+Bank transfer (automatic),1019,24,139,62,1244,201,1043,0.6915422885572139,0.023010546500479387
+Credit card (automatic),998,34,137,44,1213,181,1032,0.7569060773480663,0.03294573643410853
+Electronic check,735,291,258,607,1891,865,1026,0.29826589595375724,0.28362573099415206
+Mailed check,1002,36,162,86,1286,248,1038,0.6532258064516129,0.03468208092485549

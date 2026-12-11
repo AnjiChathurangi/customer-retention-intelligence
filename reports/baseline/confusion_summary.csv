@@ -1,0 +1,6 @@
+configuration,true_negatives,false_positives,false_negatives,true_positives,predicted_churn,total_errors
+Dummy,4139,0,1495,0,0,1495
+Logistic - Baseline,3708,431,682,813,1244,1113
+Logistic - Enhanced,3754,385,696,799,1184,1081
+Logistic - Balanced,3018,1121,297,1198,2319,1418
+Decision Tree - Balanced,3435,704,749,746,1450,1453
