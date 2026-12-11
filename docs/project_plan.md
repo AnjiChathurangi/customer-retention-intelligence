@@ -139,3 +139,19 @@ Develop a reproducible, end-to-end customer retention intelligence platform that
 - Preprocessing technical documentation
 - Final validation and GitHub commit
 
+## Phase 06 — Baseline Machine Learning Models
+
+- Training data preparation and target encoding
+- Reusable model training framework
+- Classification evaluation framework
+- Stratified cross-validation
+- Baseline model development
+- Class imbalance handling
+- Feature engineering comparison
+- Model performance comparison
+- Out-of-fold prediction analysis
+- Customer-level and segment-level error analysis
+- Preliminary customer risk segmentation
+- Experiment report generation
+- Automated model testing
+- Technical documentation
