@@ -25,10 +25,17 @@ from src.preprocessing_pipeline import (
 from sklearn.dummy import DummyClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import (
+    RandomForestClassifier,
+    GradientBoostingClassifier
+)
+
+from xgboost import XGBClassifier
 
 from src.model_config import (
     RANDOM_STATE,
     BASELINE_MODEL_NAMES,
+    ADVANCED_MODEL_NAMES,
     MODEL_SCALING
 )
 
@@ -284,6 +291,146 @@ def build_baseline_model_pipeline(
     """
 
     classifier = build_baseline_classifier(
+
+        model_name=model_name,
+
+        class_weight=class_weight
+
+    )
+
+    scale_numerical = MODEL_SCALING[
+        model_name
+    ]
+
+    return build_classification_pipeline(
+
+        classifier=classifier,
+
+        feature_set=feature_set,
+
+        scale_numerical=scale_numerical
+
+    )
+
+def build_advanced_classifier(
+    model_name,
+    class_weight=None
+):
+    """
+    Create an unfitted advanced classifier.
+
+    Parameters
+    ----------
+    model_name : str
+        Supported advanced model identifier.
+
+    class_weight : None, str or dict
+        Optional class weighting configuration
+        for supported classifiers.
+
+    Returns
+    -------
+    estimator
+        Unfitted classification estimator.
+    """
+
+    if model_name == "random_forest":
+
+        return RandomForestClassifier(
+
+            n_estimators=200,
+            criterion="gini",
+            max_depth=None,
+            min_samples_split=2,
+            min_samples_leaf=1,
+            max_features="sqrt",
+            bootstrap=True,
+            class_weight=class_weight,
+            random_state=RANDOM_STATE,
+            n_jobs=1
+        )
+    elif model_name == "gradient_boosting":
+
+        if class_weight is not None:
+            raise ValueError(
+                "Gradient Boosting does not support "
+                "the class_weight constructor parameter."
+            )
+
+        return GradientBoostingClassifier(
+            loss="log_loss",
+            learning_rate=0.05,
+            n_estimators=200,
+            subsample=1.0,
+            max_depth=3,
+            min_samples_split=2,
+            min_samples_leaf=1,
+            random_state=RANDOM_STATE
+        )
+
+    elif model_name == "xgboost":
+        if class_weight is not None:
+            raise ValueError(
+                "XGBoost uses scale_pos_weight "
+                "instead of class_weight."
+            )
+
+        return XGBClassifier(
+            objective="binary:logistic",
+            eval_metric="logloss",
+            n_estimators=200,
+            learning_rate=0.05,
+            max_depth=3,
+            min_child_weight=1,
+            subsample=1.0,
+            colsample_bytree=1.0,
+            gamma=0,
+            reg_alpha=0,
+            reg_lambda=1,
+            scale_pos_weight=1,
+            tree_method="hist",
+            random_state=RANDOM_STATE,
+            n_jobs=1,
+            verbosity=0
+        )
+
+    else:
+
+        raise ValueError(
+
+            f"Unsupported advanced model: {model_name}. "
+
+            f"Supported models: {ADVANCED_MODEL_NAMES}"
+        )
+    
+
+def build_advanced_model_pipeline(
+    model_name,
+    feature_set="baseline",
+    class_weight=None
+):
+    """
+    Build a complete advanced classification
+    pipeline with model-specific preprocessing.
+
+    Parameters
+    ----------
+    model_name : str
+        Supported advanced model identifier.
+
+    feature_set : str
+        Either 'baseline' or 'enhanced'.
+
+    class_weight : None, str or dict
+        Optional class weighting configuration.
+
+    Returns
+    -------
+    Pipeline
+        Unfitted classification pipeline.
+    """
+
+    classifier = build_advanced_classifier(
 
         model_name=model_name,
 

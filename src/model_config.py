@@ -20,6 +20,8 @@ REPORTS_DIR = PROJECT_ROOT / "reports"
 
 BASELINE_REPORTS_DIR = REPORTS_DIR / "baseline"
 
+ADVANCED_REPORTS_DIR = REPORTS_DIR / "advanced"
+
 # Dataset configuration
 
 TARGET_COLUMN = "Churn"
@@ -64,6 +66,15 @@ BASELINE_MODEL_NAMES = (
 
 )
 
+# Advanced model names
+
+ADVANCED_MODEL_NAMES = (
+
+    "random_forest",
+    "gradient_boosting",
+    "xgboost"
+)
+
 
 # Model-specific numerical scaling
 
@@ -73,6 +84,12 @@ MODEL_SCALING = {
 
     "logistic_regression": True,
 
-    "decision_tree": False
+    "decision_tree": False,
+
+    "random_forest": False,
+
+    "gradient_boosting": False,
+    
+    "xgboost": False
 
 }
