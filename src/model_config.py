@@ -72,7 +72,8 @@ ADVANCED_MODEL_NAMES = (
 
     "random_forest",
     "gradient_boosting",
-    "xgboost"
+    "xgboost",
+    "lightgbm"
 )
 
 
@@ -90,6 +91,8 @@ MODEL_SCALING = {
 
     "gradient_boosting": False,
     
-    "xgboost": False
+    "xgboost": False,
+
+    "lightgbm": False
 
 }

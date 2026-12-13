@@ -32,6 +32,8 @@ from sklearn.ensemble import (
 
 from xgboost import XGBClassifier
 
+from lightgbm import LGBMClassifier
+
 from src.model_config import (
     RANDOM_STATE,
     BASELINE_MODEL_NAMES,
@@ -392,6 +394,28 @@ def build_advanced_classifier(
             random_state=RANDOM_STATE,
             n_jobs=1,
             verbosity=0
+        )
+
+    elif model_name == "lightgbm":
+
+        return LGBMClassifier(
+            objective="binary",
+            boosting_type="gbdt",
+            n_estimators=200,
+            learning_rate=0.05,
+            max_depth=3,
+            num_leaves=8,
+            min_child_samples=20,
+            subsample=1.0,
+            colsample_bytree=1.0,
+            reg_alpha=0.0,
+            reg_lambda=1.0,
+            class_weight=class_weight,
+            random_state=RANDOM_STATE,
+            n_jobs=1,
+            deterministic=True,
+            force_col_wise=True,
+            verbosity=-1
         )
 
     else:

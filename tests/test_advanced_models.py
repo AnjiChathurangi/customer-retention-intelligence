@@ -37,6 +37,8 @@ from sklearn.ensemble import GradientBoostingClassifier
 
 from xgboost import XGBClassifier
 
+from lightgbm import LGBMClassifier
+
 
 def test_random_forest_registered():
 
@@ -554,6 +556,195 @@ def test_boosting_reproducibility(
     first_probabilities = first_pipeline.predict_proba(X)
 
     second_probabilities = second_pipeline.predict_proba(X)
+
+    assert np.allclose(
+        first_probabilities,
+        second_probabilities
+    )
+
+def test_lightgbm_model_registration():
+
+    assert "lightgbm" in ADVANCED_MODEL_NAMES
+
+    assert MODEL_SCALING["lightgbm"] is False
+
+
+def test_lightgbm_classifier_type():
+
+    classifier = build_advanced_classifier(
+        "lightgbm"
+    )
+
+    assert isinstance(
+        classifier,
+        LGBMClassifier
+    )
+
+
+def test_lightgbm_default_parameters():
+
+    classifier = build_advanced_classifier(
+        "lightgbm"
+    )
+
+    params = classifier.get_params()
+
+    assert params["n_estimators"] == 200
+
+    assert params["learning_rate"] == 0.05
+
+    assert params["max_depth"] == 3
+
+    assert params["num_leaves"] == 8
+
+    assert params["min_child_samples"] == 20
+
+    assert params["random_state"] == RANDOM_STATE
+
+    assert params["n_jobs"] == 1
+
+
+@pytest.mark.parametrize(
+    "class_weight",
+    [
+        None,
+        "balanced",
+        {0: 1.0, 1: 2.0}
+    ]
+)
+def test_lightgbm_class_weight(class_weight):
+
+    classifier = build_advanced_classifier(
+        model_name="lightgbm",
+        class_weight=class_weight
+    )
+
+    assert classifier.get_params()["class_weight"] == (
+        class_weight
+    )
+
+
+@pytest.mark.parametrize(
+    "feature_set",
+    ["baseline", "enhanced"]
+)
+def test_lightgbm_pipeline_structure(feature_set):
+
+    pipeline = build_advanced_model_pipeline(
+        model_name="lightgbm",
+        feature_set=feature_set
+    )
+
+    assert isinstance(pipeline, Pipeline)
+
+    assert list(pipeline.named_steps) == [
+        "preprocessing",
+        "classifier"
+    ]
+
+    cloned_pipeline = clone(pipeline)
+
+    assert cloned_pipeline is not pipeline
+
+    assert isinstance(
+        cloned_pipeline.named_steps["classifier"],
+        LGBMClassifier
+    )
+
+
+def test_lightgbm_balanced_pipeline():
+
+    pipeline = build_advanced_model_pipeline(
+        model_name="lightgbm",
+        feature_set="baseline",
+        class_weight="balanced"
+    )
+
+    assert pipeline.get_params()[
+        "classifier__class_weight"
+    ] == "balanced"
+
+
+@pytest.mark.parametrize(
+    "feature_set, class_weight",
+    [
+        ("baseline", None),
+        ("baseline", "balanced"),
+        ("enhanced", None)
+    ]
+)
+def test_lightgbm_fit_predict(
+    feature_set,
+    class_weight,
+    customer_training_sample
+):
+
+    X, y = customer_training_sample
+
+    pipeline = build_advanced_model_pipeline(
+        model_name="lightgbm",
+        feature_set=feature_set,
+        class_weight=class_weight
+    )
+
+    pipeline.set_params(
+        classifier__n_estimators=10
+    )
+
+    pipeline.fit(X, y)
+
+    predictions = pipeline.predict(X)
+
+    probabilities = pipeline.predict_proba(X)
+
+
+    assert predictions.shape == (len(X),)
+
+    assert probabilities.shape == (len(X), 2)
+
+    assert np.isin(predictions, [0, 1]).all()
+
+    assert np.isfinite(probabilities).all()
+
+    assert (
+        (probabilities >= 0)
+        & (probabilities <= 1)
+    ).all()
+
+    assert np.allclose(
+        probabilities.sum(axis=1),
+        1.0
+    )
+
+
+def test_lightgbm_reproducibility(
+    customer_training_sample
+):
+
+    X, y = customer_training_sample
+
+    pipeline = build_advanced_model_pipeline(
+        model_name="lightgbm",
+        feature_set="baseline"
+    )
+
+    pipeline.set_params(
+        classifier__n_estimators=10
+    )
+
+    first_pipeline = clone(pipeline)
+
+    second_pipeline = clone(pipeline)
+
+    first_pipeline.fit(X, y)
+
+    second_pipeline.fit(X, y)
+
+
+    first_probabilities = first_pipeline.predict_proba(X)
+
+    second_probabilities = second_pipeline.predict_proba(X)
+
 
     assert np.allclose(
         first_probabilities,

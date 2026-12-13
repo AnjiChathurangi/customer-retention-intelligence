@@ -10,11 +10,11 @@ Develop a reproducible, end-to-end customer retention intelligence platform that
 |---|---|---|
 | 01 | Business Problem and Project Planning | Completed |
 | 02 | Environment Setup and Data Acquisition | Completed |
-| 03 | Data Understanding and Quality Assessment | Pending |
-| 04 | Exploratory Data Analysis | Pending |
-| 05 | Preprocessing and Feature Engineering | Pending |
-| 06 | Baseline Machine Learning Models | Pending |
-| 07 | Advanced Machine Learning Models | Pending |
+| 03 | Data Understanding and Quality Assessment | Completed |
+| 04 | Exploratory Data Analysis | Completed |
+| 05 | Preprocessing and Feature Engineering | Completed |
+| 06 | Baseline Machine Learning Models | Completed |
+| 07 | Advanced Machine Learning Models | Completed |
 | 08 | Model Optimization and Final Evaluation | Pending |
 | 09 | Explainable AI | Pending |
 | 10 | Experiment Tracking and Model Management | Pending |
@@ -155,3 +155,16 @@ Develop a reproducible, end-to-end customer retention intelligence platform that
 - Experiment report generation
 - Automated model testing
 - Technical documentation
+
+### Phase 07 — Advanced Machine Learning Models
+
+- Implemented Random Forest, Gradient Boosting, XGBoost and LightGBM.
+- Evaluated 19 configurations across seven model families.
+- Generated out-of-fold predictions for 15 configurations.
+- Compared predictive performance, generalization and training efficiency.
+- Evaluated feature engineering and class weighting impact.
+- Conducted preliminary business cost analysis.
+- Generated advanced model comparison reports.
+- Successfully passed all 148 automated tests.
+
+Detailed documentation: [Advanced Models](advanced_models.md)

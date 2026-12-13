@@ -1,0 +1,16 @@
+configuration,true_positives,false_positives,false_negatives,customers_flagged,missed_churn_cost,contact_cost,total_estimated_cost
+LightGBM - Balanced,1200,1100,295,2300,88500.0,23000.0,111500.0
+Logistic - Balanced,1198,1121,297,2319,89100.0,23190.0,112290.0
+Random Forest - Balanced,969,756,526,1725,157800.0,17250.0,175050.0
+Logistic - Baseline,813,431,682,1244,204600.0,12440.0,217040.0
+Logistic - Enhanced,799,385,696,1184,208800.0,11840.0,220640.0
+LightGBM - Enhanced,796,387,699,1183,209700.0,11830.0,221530.0
+Gradient Boosting - Baseline,789,409,706,1198,211800.0,11980.0,223780.0
+XGBoost - Baseline,786,389,709,1175,212700.0,11750.0,224450.0
+LightGBM - Baseline,786,396,709,1182,212700.0,11820.0,224520.0
+Gradient Boosting - Enhanced,782,398,713,1180,213900.0,11800.0,225700.0
+XGBoost - Enhanced,779,396,716,1175,214800.0,11750.0,226550.0
+Random Forest - Enhanced,737,419,758,1156,227400.0,11560.0,238960.0
+Decision Tree - Balanced,746,704,749,1450,224700.0,14500.0,239200.0
+Random Forest - Baseline,731,438,764,1169,229200.0,11690.0,240890.0
+Dummy,0,0,1495,0,448500.0,0.0,448500.0
