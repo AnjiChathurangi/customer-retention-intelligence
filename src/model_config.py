@@ -22,6 +22,8 @@ BASELINE_REPORTS_DIR = REPORTS_DIR / "baseline"
 
 ADVANCED_REPORTS_DIR = REPORTS_DIR / "advanced"
 
+OPTIMIZATION_REPORTS_DIR = REPORTS_DIR / "optimization"
+
 # Dataset configuration
 
 TARGET_COLUMN = "Churn"
@@ -96,3 +98,113 @@ MODEL_SCALING = {
     "lightgbm": False
 
 }
+
+# Hyperparameter Optimization Configuration
+
+OPTIMIZATION_MODEL_NAMES = (
+    "logistic_regression",
+    "random_forest",
+    "gradient_boosting",
+    "xgboost",
+    "lightgbm"
+)
+
+
+OPTIMIZATION_DIRECTION = "maximize"
+
+
+OPTIMIZATION_TRIALS = {
+    "logistic_regression": 30,
+    "random_forest": 40,
+    "gradient_boosting": 40,
+    "xgboost": 50,
+    "lightgbm": 50
+}
+
+
+OPTIMIZATION_SMOKE_TEST_TRIALS = 2
+
+OPTIMIZATION_N_JOBS = 1
+
+OPTIMIZATION_SAMPLER_SEED = RANDOM_STATE
+
+OPTIMIZATION_DB_PATH = (
+    OPTIMIZATION_REPORTS_DIR
+    / "optuna_studies.db"
+)
+
+OPTIMIZATION_STUDY_VERSION = "v1"
+
+# Probability calibration configuration
+
+CALIBRATION_METHODS = (
+    "uncalibrated",
+    "sigmoid",
+    "isotonic"
+)
+
+CALIBRATION_N_SPLITS = 3
+
+CALIBRATION_PRIMARY_METRIC = "brier_score"
+
+CALIBRATION_N_BINS = 10
+
+
+# Threshold optimization configuration
+
+THRESHOLD_MIN = 0.01
+
+THRESHOLD_MAX = 0.99
+
+THRESHOLD_STEP = 0.01
+
+
+# Business decision configuration
+
+CHURN_LOSS = 300.0
+
+RETENTION_CONTACT_COST = 10.0
+
+RETENTION_SUCCESS_RATE = 0.30
+
+RETENTION_CAPACITY = 0.30
+
+# Final production model configuration
+
+FINAL_MODEL_NAME = "gradient_boosting"
+
+FINAL_FEATURE_SET = "enhanced"
+
+FINAL_CALIBRATION_METHOD = "sigmoid"
+
+FINAL_CLASSIFICATION_THRESHOLD = 0.35
+
+FINAL_MODEL_VERSION = "1.0.0"
+
+
+# Final evaluation paths
+
+TEST_DATA_PATH = PROCESSED_DATA_DIR / "test.csv"
+
+FINAL_REPORTS_DIR = REPORTS_DIR / "final"
+
+BEST_CONFIGURATIONS_PATH = (
+    OPTIMIZATION_REPORTS_DIR
+    / "best_model_configurations.json"
+)
+
+
+# Production model artifact paths
+
+MODEL_ARTIFACT_DIR = PROJECT_ROOT / "models"
+
+FINAL_MODEL_PATH = (
+    MODEL_ARTIFACT_DIR
+    / "churn_model.joblib"
+)
+
+FINAL_METADATA_PATH = (
+    MODEL_ARTIFACT_DIR
+    / "model_metadata.json"
+)
+

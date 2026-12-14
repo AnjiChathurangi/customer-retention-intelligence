@@ -113,6 +113,7 @@ Download the dataset according to the instructions in `data/raw/README.md`.
 - Phase 05 — Preprocessing and Feature Engineering
 - Phase 06 — Baseline Machine Learning Models
 - Phase 07 — Advanced Machine Learning Models
+- Phase 08 — Model Optimization and Final Evaluation
 
 ## Documentation
 
@@ -122,6 +123,7 @@ Download the dataset according to the instructions in `data/raw/README.md`.
 - [Exploratory Data Analysis Report](reports/exploratory_analysis_report.md)
 - [Baseline Model Documentation](docs/baseline_models.md)
 - [Advanced Model Documentation](docs/advanced_models.md)
+- [Model Optimization Documentation](docs/model_optimization.md)
 
 ## Limitations
 

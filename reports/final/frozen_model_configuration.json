@@ -1,0 +1,25 @@
+{
+    "model_name": "gradient_boosting",
+    "model_version": "1.0.0",
+    "feature_set": "enhanced",
+    "parameters": {
+        "n_estimators": 350,
+        "learning_rate": 0.10192522887914629,
+        "max_depth": 1,
+        "min_samples_split": 7,
+        "min_samples_leaf": 10,
+        "subsample": 0.9795894521992432
+    },
+    "calibration_method": "sigmoid",
+    "calibration_n_splits": 3,
+    "classification_threshold": 0.35,
+    "optimization_average_precision": 0.6707140415698426,
+    "study_name": "gradient_boosting_optimization_v1",
+    "random_state": 42,
+    "business_assumptions": {
+        "churn_loss": 300.0,
+        "contact_cost": 10.0,
+        "success_rate": 0.3,
+        "capacity": 0.3
+    }
+}

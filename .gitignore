@@ -50,5 +50,10 @@ htmlcov/
 data/raw/*
 !data/raw/README.md
 
+# Optuna local experiment database
+reports/optimization/*.db
+reports/optimization/*.db-journal
+reports/optimization/*.db-wal
+reports/optimization/*.db-shm
 
 #88BE4B93FBE0CC83421AF1C503794C97C342ECA914C1576DB7C276E61D61358A
