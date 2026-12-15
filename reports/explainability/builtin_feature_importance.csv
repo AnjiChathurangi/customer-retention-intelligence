@@ -1,0 +1,57 @@
+builtin_rank,feature,builtin_importance
+1,Contract_Month-to-month,0.31960634868422694
+2,tenure,0.19952586624241503
+3,InternetService_Fiber optic,0.13954669675842019
+4,OnlineSecurity_No,0.10607207856817283
+5,PaymentMethod_Electronic check,0.06363985746087707
+6,TechSupport_No,0.06172507557229163
+7,PaperlessBilling_Yes,0.015248510472755408
+8,MonthlyCharges,0.013625404469090602
+9,TotalCharges,0.012921376599516256
+10,OnlineBackup_No,0.011656120893225777
+11,ChargeDifference,0.01071829133273737
+12,MultipleLines_No,0.009126997964623487
+13,AverageMonthlySpend,0.008884513019035476
+14,Contract_Two year,0.008815735810161542
+15,StreamingTV_Yes,0.005420246991967461
+16,StreamingMovies_Yes,0.005073813897196591
+17,SeniorCitizen,0.0033203952662670573
+18,PaperlessBilling_No,0.0019459748712894072
+19,Dependents_No,0.0012810348434416255
+20,Dependents_Yes,0.0008979983232363255
+21,PhoneService_Yes,0.00046402390130533265
+22,Contract_One year,0.00024237321016951286
+23,PhoneService_No,0.00024126484757711972
+24,gender_Male,0.0
+25,OnlineSecurity_Yes,0.0
+26,OnlineSecurity_No internet service,0.0
+27,InternetService_DSL,0.0
+28,InternetService_No,0.0
+29,MultipleLines_Yes,0.0
+30,Partner_Yes,0.0
+31,Partner_No,0.0
+32,MultipleLines_No phone service,0.0
+33,gender_Female,0.0
+34,TotalServices,0.0
+35,DeviceProtection_Yes,0.0
+36,TechSupport_No internet service,0.0
+37,TechSupport_Yes,0.0
+38,OnlineBackup_No internet service,0.0
+39,DeviceProtection_No,0.0
+40,OnlineBackup_Yes,0.0
+41,StreamingMovies_No internet service,0.0
+42,StreamingTV_No,0.0
+43,StreamingTV_No internet service,0.0
+44,StreamingMovies_No,0.0
+45,DeviceProtection_No internet service,0.0
+46,PaymentMethod_Bank transfer (automatic),0.0
+47,PaymentMethod_Mailed check,0.0
+48,PaymentMethod_Credit card (automatic),0.0
+49,TenureGroup_0-6 months,0.0
+50,TenureGroup_13-24 months,0.0
+51,TenureGroup_49+ months,0.0
+52,TenureGroup_25-48 months,0.0
+53,TenureGroup_7-12 months,0.0
+54,IsAutomaticPayment,0.0
+55,HasInternetService,0.0
+56,HasTechSupport,0.0

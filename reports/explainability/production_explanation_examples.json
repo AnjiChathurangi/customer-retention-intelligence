@@ -1,0 +1,1092 @@
+[
+    {
+        "customerID": "4826-XTSOH",
+        "churn_probability": 0.901524726361931,
+        "predicted_churn": 1,
+        "prediction_label": "Churn",
+        "classification_threshold": 0.35,
+        "model_version": "1.0.0",
+        "reference_log_odds": -1.333286673935197,
+        "reference_probability_from_log_odds": 0.20861623047792488,
+        "calibrated_log_odds": 2.2142819920637438,
+        "reconstruction_error": 8.331133560801618e-10,
+        "all_feature_contributions": {
+            "tenure": 1.3917991941511343,
+            "MonthlyCharges": 0.01178792620822994,
+            "TotalCharges": 0.15903142204605691,
+            "TotalServices": 0.0,
+            "AverageMonthlySpend": 0.049535595711544485,
+            "ChargeDifference": 0.12692971841699507,
+            "gender": 0.0,
+            "Partner": 0.0,
+            "Dependents": 0.028170128366286074,
+            "PhoneService": -0.01300944038515981,
+            "MultipleLines": 0.1286061489745881,
+            "InternetService": 0.3588543808976888,
+            "OnlineSecurity": 0.19285859413596113,
+            "OnlineBackup": 0.0856690136643502,
+            "DeviceProtection": 0.0,
+            "TechSupport": 0.1460375107285853,
+            "StreamingTV": 0.08460792733304247,
+            "StreamingMovies": -0.063458243812643,
+            "Contract": 0.4480284196432117,
+            "PaperlessBilling": 0.09468760397204354,
+            "PaymentMethod": 0.2236115011056357,
+            "TenureGroup": 0.0,
+            "SeniorCitizen": 0.09382126484138957,
+            "IsAutomaticPayment": 0.0,
+            "HasInternetService": 0.0,
+            "HasTechSupport": 0.0
+        },
+        "risk_increasing_factors": [
+            {
+                "feature": "tenure",
+                "display_name": "Customer tenure",
+                "feature_value": "1 months",
+                "contribution": 1.3917991941511343,
+                "direction": "Risk increasing",
+                "suggested_action": "Review customer onboarding and engagement."
+            },
+            {
+                "feature": "Contract",
+                "display_name": "Contract type",
+                "feature_value": "Month-to-month",
+                "contribution": 0.4480284196432117,
+                "direction": "Risk increasing",
+                "suggested_action": "Evaluate suitable contract options and incentives."
+            },
+            {
+                "feature": "InternetService",
+                "display_name": "Internet service",
+                "feature_value": "Fiber optic",
+                "contribution": 0.3588543808976888,
+                "direction": "Risk increasing",
+                "suggested_action": "Review internet service quality and satisfaction."
+            },
+            {
+                "feature": "PaymentMethod",
+                "display_name": "Payment method",
+                "feature_value": "Electronic check",
+                "contribution": 0.2236115011056357,
+                "direction": "Risk increasing",
+                "suggested_action": "Review payment experience and available options."
+            },
+            {
+                "feature": "OnlineSecurity",
+                "display_name": "Online security",
+                "feature_value": "No",
+                "contribution": 0.19285859413596113,
+                "direction": "Risk increasing",
+                "suggested_action": "Assess customer security service requirements."
+            }
+        ],
+        "risk_decreasing_factors": [
+            {
+                "feature": "StreamingMovies",
+                "display_name": "Movie streaming",
+                "feature_value": "No",
+                "contribution": -0.063458243812643,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "PhoneService",
+                "display_name": "Phone service",
+                "feature_value": "Yes",
+                "contribution": -0.01300944038515981,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            }
+        ],
+        "contribution_unit": "calibrated_log_odds"
+    },
+    {
+        "customerID": "3027-ZTDHO",
+        "churn_probability": 0.8731232533745336,
+        "predicted_churn": 1,
+        "prediction_label": "Churn",
+        "classification_threshold": 0.35,
+        "model_version": "1.0.0",
+        "reference_log_odds": -1.333286673935197,
+        "reference_probability_from_log_odds": 0.20861623047792488,
+        "calibrated_log_odds": 1.9288606198746427,
+        "reconstruction_error": 7.203825314050505e-10,
+        "all_feature_contributions": {
+            "tenure": 1.3917991941511343,
+            "MonthlyCharges": 0.01178792620822994,
+            "TotalCharges": 0.15903142204605691,
+            "TotalServices": 0.0,
+            "AverageMonthlySpend": 0.049535595711544485,
+            "ChargeDifference": 0.12692971841699507,
+            "gender": 0.0,
+            "Partner": 0.0,
+            "Dependents": 0.028170128366286074,
+            "PhoneService": -0.01300944038515981,
+            "MultipleLines": -0.17759896763157407,
+            "InternetService": 0.3588543808976888,
+            "OnlineSecurity": 0.19285859413596113,
+            "OnlineBackup": 0.0856690136643502,
+            "DeviceProtection": 0.0,
+            "TechSupport": 0.1460375107285853,
+            "StreamingTV": 0.08460792733304247,
+            "StreamingMovies": 0.08763281288412607,
+            "Contract": 0.4480284196432117,
+            "PaperlessBilling": 0.09468760397204354,
+            "PaymentMethod": 0.2236115011056357,
+            "TenureGroup": 0.0,
+            "SeniorCitizen": -0.03648604743831817,
+            "IsAutomaticPayment": 0.0,
+            "HasInternetService": 0.0,
+            "HasTechSupport": 0.0
+        },
+        "risk_increasing_factors": [
+            {
+                "feature": "tenure",
+                "display_name": "Customer tenure",
+                "feature_value": "1 months",
+                "contribution": 1.3917991941511343,
+                "direction": "Risk increasing",
+                "suggested_action": "Review customer onboarding and engagement."
+            },
+            {
+                "feature": "Contract",
+                "display_name": "Contract type",
+                "feature_value": "Month-to-month",
+                "contribution": 0.4480284196432117,
+                "direction": "Risk increasing",
+                "suggested_action": "Evaluate suitable contract options and incentives."
+            },
+            {
+                "feature": "InternetService",
+                "display_name": "Internet service",
+                "feature_value": "Fiber optic",
+                "contribution": 0.3588543808976888,
+                "direction": "Risk increasing",
+                "suggested_action": "Review internet service quality and satisfaction."
+            },
+            {
+                "feature": "PaymentMethod",
+                "display_name": "Payment method",
+                "feature_value": "Electronic check",
+                "contribution": 0.2236115011056357,
+                "direction": "Risk increasing",
+                "suggested_action": "Review payment experience and available options."
+            },
+            {
+                "feature": "OnlineSecurity",
+                "display_name": "Online security",
+                "feature_value": "No",
+                "contribution": 0.19285859413596113,
+                "direction": "Risk increasing",
+                "suggested_action": "Assess customer security service requirements."
+            }
+        ],
+        "risk_decreasing_factors": [
+            {
+                "feature": "MultipleLines",
+                "display_name": "Multiple phone lines",
+                "feature_value": "No",
+                "contribution": -0.17759896763157407,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "SeniorCitizen",
+                "display_name": "Senior citizen status",
+                "feature_value": "No",
+                "contribution": -0.03648604743831817,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "PhoneService",
+                "display_name": "Phone service",
+                "feature_value": "Yes",
+                "contribution": -0.01300944038515981,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            }
+        ],
+        "contribution_unit": "calibrated_log_odds"
+    },
+    {
+        "customerID": "8473-VUVJN",
+        "churn_probability": 0.8706399328015039,
+        "predicted_churn": 1,
+        "prediction_label": "Churn",
+        "classification_threshold": 0.35,
+        "model_version": "1.0.0",
+        "reference_log_odds": -1.333286673935197,
+        "reference_probability_from_log_odds": 0.20861623047792488,
+        "calibrated_log_odds": 1.9066287680522753,
+        "reconstruction_error": 7.416374181445917e-10,
+        "all_feature_contributions": {
+            "tenure": 1.3917991941511343,
+            "MonthlyCharges": -0.07801419187925783,
+            "TotalCharges": 0.17037702572191143,
+            "TotalServices": 0.0,
+            "AverageMonthlySpend": -0.03378537710718254,
+            "ChargeDifference": 0.12692971841699507,
+            "gender": 0.0,
+            "Partner": 0.0,
+            "Dependents": 0.028170128366286074,
+            "PhoneService": -0.01300944038515981,
+            "MultipleLines": 0.1286061489745881,
+            "InternetService": 0.3588543808976888,
+            "OnlineSecurity": 0.19285859413596113,
+            "OnlineBackup": 0.0856690136643502,
+            "DeviceProtection": 0.0,
+            "TechSupport": 0.1460375107285853,
+            "StreamingTV": -0.06126780944806523,
+            "StreamingMovies": -0.063458243812643,
+            "Contract": 0.4480284196432117,
+            "PaperlessBilling": 0.09468760397204354,
+            "PaymentMethod": 0.2236115011056357,
+            "TenureGroup": 0.0,
+            "SeniorCitizen": 0.09382126484138957,
+            "IsAutomaticPayment": 0.0,
+            "HasInternetService": 0.0,
+            "HasTechSupport": 0.0
+        },
+        "risk_increasing_factors": [
+            {
+                "feature": "tenure",
+                "display_name": "Customer tenure",
+                "feature_value": "1 months",
+                "contribution": 1.3917991941511343,
+                "direction": "Risk increasing",
+                "suggested_action": "Review customer onboarding and engagement."
+            },
+            {
+                "feature": "Contract",
+                "display_name": "Contract type",
+                "feature_value": "Month-to-month",
+                "contribution": 0.4480284196432117,
+                "direction": "Risk increasing",
+                "suggested_action": "Evaluate suitable contract options and incentives."
+            },
+            {
+                "feature": "InternetService",
+                "display_name": "Internet service",
+                "feature_value": "Fiber optic",
+                "contribution": 0.3588543808976888,
+                "direction": "Risk increasing",
+                "suggested_action": "Review internet service quality and satisfaction."
+            },
+            {
+                "feature": "PaymentMethod",
+                "display_name": "Payment method",
+                "feature_value": "Electronic check",
+                "contribution": 0.2236115011056357,
+                "direction": "Risk increasing",
+                "suggested_action": "Review payment experience and available options."
+            },
+            {
+                "feature": "OnlineSecurity",
+                "display_name": "Online security",
+                "feature_value": "No",
+                "contribution": 0.19285859413596113,
+                "direction": "Risk increasing",
+                "suggested_action": "Assess customer security service requirements."
+            }
+        ],
+        "risk_decreasing_factors": [
+            {
+                "feature": "MonthlyCharges",
+                "display_name": "Monthly charges",
+                "feature_value": "73.65",
+                "contribution": -0.07801419187925783,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "StreamingMovies",
+                "display_name": "Movie streaming",
+                "feature_value": "No",
+                "contribution": -0.063458243812643,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "StreamingTV",
+                "display_name": "TV streaming",
+                "feature_value": "No",
+                "contribution": -0.06126780944806523,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "AverageMonthlySpend",
+                "display_name": "Average monthly spending",
+                "feature_value": "73.65",
+                "contribution": -0.03378537710718254,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "PhoneService",
+                "display_name": "Phone service",
+                "feature_value": "Yes",
+                "contribution": -0.01300944038515981,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            }
+        ],
+        "contribution_unit": "calibrated_log_odds"
+    },
+    {
+        "customerID": "2720-WGKHP",
+        "churn_probability": 0.8672512286958312,
+        "predicted_churn": 1,
+        "prediction_label": "Churn",
+        "classification_threshold": 0.35,
+        "model_version": "1.0.0",
+        "reference_log_odds": -1.333286673935197,
+        "reference_probability_from_log_odds": 0.20861623047792488,
+        "calibrated_log_odds": 1.8768703019009008,
+        "reconstruction_error": 4.197998615396159e-10,
+        "all_feature_contributions": {
+            "tenure": 0.8107732846683767,
+            "MonthlyCharges": 0.11575426852535302,
+            "TotalCharges": 0.14758824235207954,
+            "TotalServices": 0.0,
+            "AverageMonthlySpend": 0.049535595711544485,
+            "ChargeDifference": 0.12692971841699507,
+            "gender": 0.0,
+            "Partner": 0.0,
+            "Dependents": 0.028170128366286074,
+            "PhoneService": -0.01300944038515981,
+            "MultipleLines": 0.1286061489745881,
+            "InternetService": 0.3588543808976888,
+            "OnlineSecurity": 0.19285859413596113,
+            "OnlineBackup": 0.0856690136643502,
+            "DeviceProtection": 0.0,
+            "TechSupport": 0.1460375107285853,
+            "StreamingTV": 0.08460792733304247,
+            "StreamingMovies": 0.08763281288412607,
+            "Contract": 0.4480284196432117,
+            "PaperlessBilling": 0.09468760397204354,
+            "PaymentMethod": 0.2236115011056357,
+            "TenureGroup": 0.0,
+            "SeniorCitizen": 0.09382126484138957,
+            "IsAutomaticPayment": 0.0,
+            "HasInternetService": 0.0,
+            "HasTechSupport": 0.0
+        },
+        "risk_increasing_factors": [
+            {
+                "feature": "tenure",
+                "display_name": "Customer tenure",
+                "feature_value": "2 months",
+                "contribution": 0.8107732846683767,
+                "direction": "Risk increasing",
+                "suggested_action": "Review customer onboarding and engagement."
+            },
+            {
+                "feature": "Contract",
+                "display_name": "Contract type",
+                "feature_value": "Month-to-month",
+                "contribution": 0.4480284196432117,
+                "direction": "Risk increasing",
+                "suggested_action": "Evaluate suitable contract options and incentives."
+            },
+            {
+                "feature": "InternetService",
+                "display_name": "Internet service",
+                "feature_value": "Fiber optic",
+                "contribution": 0.3588543808976888,
+                "direction": "Risk increasing",
+                "suggested_action": "Review internet service quality and satisfaction."
+            },
+            {
+                "feature": "PaymentMethod",
+                "display_name": "Payment method",
+                "feature_value": "Electronic check",
+                "contribution": 0.2236115011056357,
+                "direction": "Risk increasing",
+                "suggested_action": "Review payment experience and available options."
+            },
+            {
+                "feature": "OnlineSecurity",
+                "display_name": "Online security",
+                "feature_value": "No",
+                "contribution": 0.19285859413596113,
+                "direction": "Risk increasing",
+                "suggested_action": "Assess customer security service requirements."
+            }
+        ],
+        "risk_decreasing_factors": [
+            {
+                "feature": "PhoneService",
+                "display_name": "Phone service",
+                "feature_value": "Yes",
+                "contribution": -0.01300944038515981,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            }
+        ],
+        "contribution_unit": "calibrated_log_odds"
+    },
+    {
+        "customerID": "0021-IKXGC",
+        "churn_probability": 0.8658978092680326,
+        "predicted_churn": 1,
+        "prediction_label": "Churn",
+        "classification_threshold": 0.35,
+        "model_version": "1.0.0",
+        "reference_log_odds": -1.333286673935197,
+        "reference_probability_from_log_odds": 0.20861623047792488,
+        "calibrated_log_odds": 1.8651647775680915,
+        "reconstruction_error": 6.772085114903348e-10,
+        "all_feature_contributions": {
+            "tenure": 1.3917991941511343,
+            "MonthlyCharges": -0.07801419187925783,
+            "TotalCharges": 0.17037702572191143,
+            "TotalServices": 0.0,
+            "AverageMonthlySpend": -0.07524936759136658,
+            "ChargeDifference": 0.12692971841699507,
+            "gender": 0.0,
+            "Partner": 0.0,
+            "Dependents": 0.028170128366286074,
+            "PhoneService": -0.01300944038515981,
+            "MultipleLines": 0.1286061489745881,
+            "InternetService": 0.3588543808976888,
+            "OnlineSecurity": 0.19285859413596113,
+            "OnlineBackup": 0.0856690136643502,
+            "DeviceProtection": 0.0,
+            "TechSupport": 0.1460375107285853,
+            "StreamingTV": -0.06126780944806523,
+            "StreamingMovies": -0.063458243812643,
+            "Contract": 0.4480284196432117,
+            "PaperlessBilling": 0.09468760397204354,
+            "PaymentMethod": 0.2236115011056357,
+            "TenureGroup": 0.0,
+            "SeniorCitizen": 0.09382126484138957,
+            "IsAutomaticPayment": 0.0,
+            "HasInternetService": 0.0,
+            "HasTechSupport": 0.0
+        },
+        "risk_increasing_factors": [
+            {
+                "feature": "tenure",
+                "display_name": "Customer tenure",
+                "feature_value": "1 months",
+                "contribution": 1.3917991941511343,
+                "direction": "Risk increasing",
+                "suggested_action": "Review customer onboarding and engagement."
+            },
+            {
+                "feature": "Contract",
+                "display_name": "Contract type",
+                "feature_value": "Month-to-month",
+                "contribution": 0.4480284196432117,
+                "direction": "Risk increasing",
+                "suggested_action": "Evaluate suitable contract options and incentives."
+            },
+            {
+                "feature": "InternetService",
+                "display_name": "Internet service",
+                "feature_value": "Fiber optic",
+                "contribution": 0.3588543808976888,
+                "direction": "Risk increasing",
+                "suggested_action": "Review internet service quality and satisfaction."
+            },
+            {
+                "feature": "PaymentMethod",
+                "display_name": "Payment method",
+                "feature_value": "Electronic check",
+                "contribution": 0.2236115011056357,
+                "direction": "Risk increasing",
+                "suggested_action": "Review payment experience and available options."
+            },
+            {
+                "feature": "OnlineSecurity",
+                "display_name": "Online security",
+                "feature_value": "No",
+                "contribution": 0.19285859413596113,
+                "direction": "Risk increasing",
+                "suggested_action": "Assess customer security service requirements."
+            }
+        ],
+        "risk_decreasing_factors": [
+            {
+                "feature": "MonthlyCharges",
+                "display_name": "Monthly charges",
+                "feature_value": "72.10",
+                "contribution": -0.07801419187925783,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "AverageMonthlySpend",
+                "display_name": "Average monthly spending",
+                "feature_value": "72.10",
+                "contribution": -0.07524936759136658,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "StreamingMovies",
+                "display_name": "Movie streaming",
+                "feature_value": "No",
+                "contribution": -0.063458243812643,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "StreamingTV",
+                "display_name": "TV streaming",
+                "feature_value": "No",
+                "contribution": -0.06126780944806523,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "PhoneService",
+                "display_name": "Phone service",
+                "feature_value": "Yes",
+                "contribution": -0.01300944038515981,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            }
+        ],
+        "contribution_unit": "calibrated_log_odds"
+    },
+    {
+        "customerID": "0464-WJTKO",
+        "churn_probability": 0.005175618223892278,
+        "predicted_churn": 0,
+        "prediction_label": "No Churn",
+        "classification_threshold": 0.35,
+        "model_version": "1.0.0",
+        "reference_log_odds": -1.333286673935197,
+        "reference_probability_from_log_odds": 0.20861623047792488,
+        "calibrated_log_odds": -5.258607429482251,
+        "reconstruction_error": 2.162287102841498e-11,
+        "all_feature_contributions": {
+            "tenure": -1.041732335970967,
+            "MonthlyCharges": -0.18550746305358495,
+            "TotalCharges": 0.05010091997679279,
+            "TotalServices": 0.0,
+            "AverageMonthlySpend": -0.1213171425997289,
+            "ChargeDifference": -0.09774011214359944,
+            "gender": 0.0,
+            "Partner": 0.0,
+            "Dependents": -0.08017651919635266,
+            "PhoneService": -0.01300944038515981,
+            "MultipleLines": -0.17759896763157407,
+            "InternetService": -0.3588543808976888,
+            "OnlineSecurity": -0.22639921920308478,
+            "OnlineBackup": -0.08230944450104236,
+            "DeviceProtection": 0.0,
+            "TechSupport": -0.17143533868138275,
+            "StreamingTV": -0.06126780944806523,
+            "StreamingMovies": -0.063458243812643,
+            "Contract": -0.883319410808598,
+            "PaperlessBilling": -0.24348241021382622,
+            "PaymentMethod": -0.1313273895382305,
+            "TenureGroup": 0.0,
+            "SeniorCitizen": -0.03648604743831817,
+            "IsAutomaticPayment": 0.0,
+            "HasInternetService": 0.0,
+            "HasTechSupport": 0.0
+        },
+        "risk_increasing_factors": [
+            {
+                "feature": "TotalCharges",
+                "display_name": "Total charges",
+                "feature_value": "1,460.85",
+                "contribution": 0.05010091997679279,
+                "direction": "Risk increasing",
+                "suggested_action": "Review billing history and customer concerns."
+            }
+        ],
+        "risk_decreasing_factors": [
+            {
+                "feature": "tenure",
+                "display_name": "Customer tenure",
+                "feature_value": "72 months",
+                "contribution": -1.041732335970967,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "Contract",
+                "display_name": "Contract type",
+                "feature_value": "Two year",
+                "contribution": -0.883319410808598,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "InternetService",
+                "display_name": "Internet service",
+                "feature_value": "No",
+                "contribution": -0.3588543808976888,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "PaperlessBilling",
+                "display_name": "Paperless billing",
+                "feature_value": "No",
+                "contribution": -0.24348241021382622,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "OnlineSecurity",
+                "display_name": "Online security",
+                "feature_value": "No internet service",
+                "contribution": -0.22639921920308478,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            }
+        ],
+        "contribution_unit": "calibrated_log_odds"
+    },
+    {
+        "customerID": "7463-IFMQU",
+        "churn_probability": 0.007082838665819526,
+        "predicted_churn": 0,
+        "prediction_label": "No Churn",
+        "classification_threshold": 0.35,
+        "model_version": "1.0.0",
+        "reference_log_odds": -1.333286673935197,
+        "reference_probability_from_log_odds": 0.20861623047792488,
+        "calibrated_log_odds": -4.942972474279623,
+        "reconstruction_error": 3.648898978109161e-11,
+        "all_feature_contributions": {
+            "tenure": -1.041732335970967,
+            "MonthlyCharges": -0.18550746305358495,
+            "TotalCharges": 0.05010091997679279,
+            "TotalServices": 0.0,
+            "AverageMonthlySpend": -0.1213171425997289,
+            "ChargeDifference": 0.10954819549639018,
+            "gender": 0.0,
+            "Partner": 0.0,
+            "Dependents": 0.028170128366286074,
+            "PhoneService": -0.01300944038515981,
+            "MultipleLines": -0.17759896763157407,
+            "InternetService": -0.3588543808976888,
+            "OnlineSecurity": -0.22639921920308478,
+            "OnlineBackup": -0.08230944450104236,
+            "DeviceProtection": 0.0,
+            "TechSupport": -0.17143533868138275,
+            "StreamingTV": -0.06126780944806523,
+            "StreamingMovies": -0.063458243812643,
+            "Contract": -0.883319410808598,
+            "PaperlessBilling": -0.24348241021382622,
+            "PaymentMethod": -0.1313273895382305,
+            "TenureGroup": 0.0,
+            "SeniorCitizen": -0.03648604743831817,
+            "IsAutomaticPayment": 0.0,
+            "HasInternetService": 0.0,
+            "HasTechSupport": 0.0
+        },
+        "risk_increasing_factors": [
+            {
+                "feature": "ChargeDifference",
+                "display_name": "Charge difference",
+                "feature_value": "-19.95",
+                "contribution": 0.10954819549639018,
+                "direction": "Risk increasing",
+                "suggested_action": "Investigate billing differences."
+            },
+            {
+                "feature": "TotalCharges",
+                "display_name": "Total charges",
+                "feature_value": "1,423.65",
+                "contribution": 0.05010091997679279,
+                "direction": "Risk increasing",
+                "suggested_action": "Review billing history and customer concerns."
+            },
+            {
+                "feature": "Dependents",
+                "display_name": "Dependent status",
+                "feature_value": "No",
+                "contribution": 0.028170128366286074,
+                "direction": "Risk increasing",
+                "suggested_action": null
+            }
+        ],
+        "risk_decreasing_factors": [
+            {
+                "feature": "tenure",
+                "display_name": "Customer tenure",
+                "feature_value": "72 months",
+                "contribution": -1.041732335970967,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "Contract",
+                "display_name": "Contract type",
+                "feature_value": "Two year",
+                "contribution": -0.883319410808598,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "InternetService",
+                "display_name": "Internet service",
+                "feature_value": "No",
+                "contribution": -0.3588543808976888,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "PaperlessBilling",
+                "display_name": "Paperless billing",
+                "feature_value": "No",
+                "contribution": -0.24348241021382622,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "OnlineSecurity",
+                "display_name": "Online security",
+                "feature_value": "No internet service",
+                "contribution": -0.22639921920308478,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            }
+        ],
+        "contribution_unit": "calibrated_log_odds"
+    },
+    {
+        "customerID": "6087-YPWHO",
+        "churn_probability": 0.007225511651907683,
+        "predicted_churn": 0,
+        "prediction_label": "No Churn",
+        "classification_threshold": 0.35,
+        "model_version": "1.0.0",
+        "reference_log_odds": -1.333286673935197,
+        "reference_probability_from_log_odds": 0.20861623047792488,
+        "calibrated_log_odds": -4.9228854894806355,
+        "reconstruction_error": 6.83224917613634e-12,
+        "all_feature_contributions": {
+            "tenure": -1.041732335970967,
+            "MonthlyCharges": -0.07801419187925783,
+            "TotalCharges": -0.2135527127789805,
+            "TotalServices": 0.0,
+            "AverageMonthlySpend": -0.07524936759136658,
+            "ChargeDifference": -0.0664773497377018,
+            "gender": 0.0,
+            "Partner": 0.0,
+            "Dependents": 0.028170128366286074,
+            "PhoneService": -0.01300944038515981,
+            "MultipleLines": 0.1286061489745881,
+            "InternetService": -0.3588543808976888,
+            "OnlineSecurity": -0.22639921920308478,
+            "OnlineBackup": -0.08230944450104236,
+            "DeviceProtection": 0.0,
+            "TechSupport": -0.17143533868138275,
+            "StreamingTV": -0.06126780944806523,
+            "StreamingMovies": -0.063458243812643,
+            "Contract": -0.883319410808598,
+            "PaperlessBilling": -0.24348241021382622,
+            "PaymentMethod": -0.1313273895382305,
+            "TenureGroup": 0.0,
+            "SeniorCitizen": -0.03648604743831817,
+            "IsAutomaticPayment": 0.0,
+            "HasInternetService": 0.0,
+            "HasTechSupport": 0.0
+        },
+        "risk_increasing_factors": [
+            {
+                "feature": "MultipleLines",
+                "display_name": "Multiple phone lines",
+                "feature_value": "Yes",
+                "contribution": 0.1286061489745881,
+                "direction": "Risk increasing",
+                "suggested_action": "Review phone service requirements."
+            },
+            {
+                "feature": "Dependents",
+                "display_name": "Dependent status",
+                "feature_value": "No",
+                "contribution": 0.028170128366286074,
+                "direction": "Risk increasing",
+                "suggested_action": null
+            }
+        ],
+        "risk_decreasing_factors": [
+            {
+                "feature": "tenure",
+                "display_name": "Customer tenure",
+                "feature_value": "72 months",
+                "contribution": -1.041732335970967,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "Contract",
+                "display_name": "Contract type",
+                "feature_value": "Two year",
+                "contribution": -0.883319410808598,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "InternetService",
+                "display_name": "Internet service",
+                "feature_value": "DSL",
+                "contribution": -0.3588543808976888,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "PaperlessBilling",
+                "display_name": "Paperless billing",
+                "feature_value": "No",
+                "contribution": -0.24348241021382622,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "OnlineSecurity",
+                "display_name": "Online security",
+                "feature_value": "Yes",
+                "contribution": -0.22639921920308478,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            }
+        ],
+        "contribution_unit": "calibrated_log_odds"
+    },
+    {
+        "customerID": "8749-TZYEC",
+        "churn_probability": 0.007469956682262116,
+        "predicted_churn": 0,
+        "prediction_label": "No Churn",
+        "classification_threshold": 0.35,
+        "model_version": "1.0.0",
+        "reference_log_odds": -1.333286673935197,
+        "reference_probability_from_log_odds": 0.20861623047792488,
+        "calibrated_log_odds": -4.889368085302125,
+        "reconstruction_error": 2.2891511602951553e-11,
+        "all_feature_contributions": {
+            "tenure": -1.041732335970967,
+            "MonthlyCharges": -0.18550746305358495,
+            "TotalCharges": 0.05010091997679279,
+            "TotalServices": 0.0,
+            "AverageMonthlySpend": -0.1213171425997289,
+            "ChargeDifference": -0.14305253213227392,
+            "gender": 0.0,
+            "Partner": 0.0,
+            "Dependents": 0.028170128366286074,
+            "PhoneService": -0.01300944038515981,
+            "MultipleLines": 0.1286061489745881,
+            "InternetService": -0.3588543808976888,
+            "OnlineSecurity": -0.22639921920308478,
+            "OnlineBackup": -0.08230944450104236,
+            "DeviceProtection": 0.0,
+            "TechSupport": -0.17143533868138275,
+            "StreamingTV": -0.06126780944806523,
+            "StreamingMovies": -0.063458243812643,
+            "Contract": -0.883319410808598,
+            "PaperlessBilling": -0.24348241021382622,
+            "PaymentMethod": -0.1313273895382305,
+            "TenureGroup": 0.0,
+            "SeniorCitizen": -0.03648604743831817,
+            "IsAutomaticPayment": 0.0,
+            "HasInternetService": 0.0,
+            "HasTechSupport": 0.0
+        },
+        "risk_increasing_factors": [
+            {
+                "feature": "MultipleLines",
+                "display_name": "Multiple phone lines",
+                "feature_value": "Yes",
+                "contribution": 0.1286061489745881,
+                "direction": "Risk increasing",
+                "suggested_action": "Review phone service requirements."
+            },
+            {
+                "feature": "TotalCharges",
+                "display_name": "Total charges",
+                "feature_value": "1,874.30",
+                "contribution": 0.05010091997679279,
+                "direction": "Risk increasing",
+                "suggested_action": "Review billing history and customer concerns."
+            },
+            {
+                "feature": "Dependents",
+                "display_name": "Dependent status",
+                "feature_value": "No",
+                "contribution": 0.028170128366286074,
+                "direction": "Risk increasing",
+                "suggested_action": null
+            }
+        ],
+        "risk_decreasing_factors": [
+            {
+                "feature": "tenure",
+                "display_name": "Customer tenure",
+                "feature_value": "72 months",
+                "contribution": -1.041732335970967,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "Contract",
+                "display_name": "Contract type",
+                "feature_value": "Two year",
+                "contribution": -0.883319410808598,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "InternetService",
+                "display_name": "Internet service",
+                "feature_value": "No",
+                "contribution": -0.3588543808976888,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "PaperlessBilling",
+                "display_name": "Paperless billing",
+                "feature_value": "No",
+                "contribution": -0.24348241021382622,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "OnlineSecurity",
+                "display_name": "Online security",
+                "feature_value": "No internet service",
+                "contribution": -0.22639921920308478,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            }
+        ],
+        "contribution_unit": "calibrated_log_odds"
+    },
+    {
+        "customerID": "3262-EIDHV",
+        "churn_probability": 0.007681524766219413,
+        "predicted_churn": 0,
+        "prediction_label": "No Churn",
+        "classification_threshold": 0.35,
+        "model_version": "1.0.0",
+        "reference_log_odds": -1.333286673935197,
+        "reference_probability_from_log_odds": 0.20861623047792488,
+        "calibrated_log_odds": -4.861226026631046,
+        "reconstruction_error": 6.091143301550916e-11,
+        "all_feature_contributions": {
+            "tenure": -1.041732335970967,
+            "MonthlyCharges": 0.01178792620822994,
+            "TotalCharges": -0.2135527127789805,
+            "TotalServices": 0.0,
+            "AverageMonthlySpend": 0.008829163026233712,
+            "ChargeDifference": -0.5352971396738307,
+            "gender": 0.0,
+            "Partner": 0.0,
+            "Dependents": -0.08017651919635266,
+            "PhoneService": -0.01300944038515981,
+            "MultipleLines": 0.1286061489745881,
+            "InternetService": -0.3588543808976888,
+            "OnlineSecurity": -0.22639921920308478,
+            "OnlineBackup": 0.0856690136643502,
+            "DeviceProtection": 0.0,
+            "TechSupport": -0.17143533868138275,
+            "StreamingTV": 0.08460792733304247,
+            "StreamingMovies": 0.08763281288412607,
+            "Contract": -0.883319410808598,
+            "PaperlessBilling": -0.24348241021382622,
+            "PaymentMethod": -0.1313273895382305,
+            "TenureGroup": 0.0,
+            "SeniorCitizen": -0.03648604743831817,
+            "IsAutomaticPayment": 0.0,
+            "HasInternetService": 0.0,
+            "HasTechSupport": 0.0
+        },
+        "risk_increasing_factors": [
+            {
+                "feature": "MultipleLines",
+                "display_name": "Multiple phone lines",
+                "feature_value": "Yes",
+                "contribution": 0.1286061489745881,
+                "direction": "Risk increasing",
+                "suggested_action": "Review phone service requirements."
+            },
+            {
+                "feature": "StreamingMovies",
+                "display_name": "Movie streaming",
+                "feature_value": "Yes",
+                "contribution": 0.08763281288412607,
+                "direction": "Risk increasing",
+                "suggested_action": "Review entertainment package suitability."
+            },
+            {
+                "feature": "OnlineBackup",
+                "display_name": "Online backup",
+                "feature_value": "No",
+                "contribution": 0.0856690136643502,
+                "direction": "Risk increasing",
+                "suggested_action": "Assess backup service requirements."
+            },
+            {
+                "feature": "StreamingTV",
+                "display_name": "TV streaming",
+                "feature_value": "Yes",
+                "contribution": 0.08460792733304247,
+                "direction": "Risk increasing",
+                "suggested_action": "Review entertainment package suitability."
+            },
+            {
+                "feature": "MonthlyCharges",
+                "display_name": "Monthly charges",
+                "feature_value": "84.70",
+                "contribution": 0.01178792620822994,
+                "direction": "Risk increasing",
+                "suggested_action": "Review pricing and subscription suitability."
+            }
+        ],
+        "risk_decreasing_factors": [
+            {
+                "feature": "tenure",
+                "display_name": "Customer tenure",
+                "feature_value": "72 months",
+                "contribution": -1.041732335970967,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "Contract",
+                "display_name": "Contract type",
+                "feature_value": "Two year",
+                "contribution": -0.883319410808598,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "ChargeDifference",
+                "display_name": "Charge difference",
+                "feature_value": "-204.50",
+                "contribution": -0.5352971396738307,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "InternetService",
+                "display_name": "Internet service",
+                "feature_value": "DSL",
+                "contribution": -0.3588543808976888,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "PaperlessBilling",
+                "display_name": "Paperless billing",
+                "feature_value": "No",
+                "contribution": -0.24348241021382622,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            }
+        ],
+        "contribution_unit": "calibrated_log_odds"
+    }
+]

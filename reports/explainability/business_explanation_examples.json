@@ -1,0 +1,207 @@
+{
+    "742": {
+        "risk_increasing_factors": [
+            {
+                "feature": "tenure",
+                "display_name": "Customer tenure",
+                "feature_value": "1 months",
+                "contribution": 1.3917991941511343,
+                "direction": "Risk increasing",
+                "suggested_action": "Review customer onboarding and engagement."
+            },
+            {
+                "feature": "Contract",
+                "display_name": "Contract type",
+                "feature_value": "Month-to-month",
+                "contribution": 0.4480284196432117,
+                "direction": "Risk increasing",
+                "suggested_action": "Evaluate suitable contract options and incentives."
+            },
+            {
+                "feature": "InternetService",
+                "display_name": "Internet service",
+                "feature_value": "Fiber optic",
+                "contribution": 0.3588543808976888,
+                "direction": "Risk increasing",
+                "suggested_action": "Review internet service quality and satisfaction."
+            },
+            {
+                "feature": "PaymentMethod",
+                "display_name": "Payment method",
+                "feature_value": "Electronic check",
+                "contribution": 0.2236115011056357,
+                "direction": "Risk increasing",
+                "suggested_action": "Review payment experience and available options."
+            },
+            {
+                "feature": "OnlineSecurity",
+                "display_name": "Online security",
+                "feature_value": "No",
+                "contribution": 0.19285859413596113,
+                "direction": "Risk increasing",
+                "suggested_action": "Assess customer security service requirements."
+            }
+        ],
+        "risk_decreasing_factors": [
+            {
+                "feature": "StreamingMovies",
+                "display_name": "Movie streaming",
+                "feature_value": "No",
+                "contribution": -0.063458243812643,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "PhoneService",
+                "display_name": "Phone service",
+                "feature_value": "Yes",
+                "contribution": -0.01300944038515981,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            }
+        ],
+        "contribution_unit": "calibrated_log_odds"
+    },
+    "2110": {
+        "risk_increasing_factors": [
+            {
+                "feature": "TotalCharges",
+                "display_name": "Total charges",
+                "feature_value": "1,460.85",
+                "contribution": 0.05010091997679279,
+                "direction": "Risk increasing",
+                "suggested_action": "Review billing history and customer concerns."
+            }
+        ],
+        "risk_decreasing_factors": [
+            {
+                "feature": "tenure",
+                "display_name": "Customer tenure",
+                "feature_value": "72 months",
+                "contribution": -1.041732335970967,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "Contract",
+                "display_name": "Contract type",
+                "feature_value": "Two year",
+                "contribution": -0.883319410808598,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "InternetService",
+                "display_name": "Internet service",
+                "feature_value": "No",
+                "contribution": -0.3588543808976888,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "PaperlessBilling",
+                "display_name": "Paperless billing",
+                "feature_value": "No",
+                "contribution": -0.24348241021382622,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "OnlineSecurity",
+                "display_name": "Online security",
+                "feature_value": "No internet service",
+                "contribution": -0.22639921920308478,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            }
+        ],
+        "contribution_unit": "calibrated_log_odds"
+    },
+    "2801": {
+        "risk_increasing_factors": [
+            {
+                "feature": "tenure",
+                "display_name": "Customer tenure",
+                "feature_value": "1 months",
+                "contribution": 1.3917991941511343,
+                "direction": "Risk increasing",
+                "suggested_action": "Review customer onboarding and engagement."
+            },
+            {
+                "feature": "Contract",
+                "display_name": "Contract type",
+                "feature_value": "Month-to-month",
+                "contribution": 0.4480284196432117,
+                "direction": "Risk increasing",
+                "suggested_action": "Evaluate suitable contract options and incentives."
+            },
+            {
+                "feature": "InternetService",
+                "display_name": "Internet service",
+                "feature_value": "Fiber optic",
+                "contribution": 0.3588543808976888,
+                "direction": "Risk increasing",
+                "suggested_action": "Review internet service quality and satisfaction."
+            },
+            {
+                "feature": "PaymentMethod",
+                "display_name": "Payment method",
+                "feature_value": "Electronic check",
+                "contribution": 0.2236115011056357,
+                "direction": "Risk increasing",
+                "suggested_action": "Review payment experience and available options."
+            },
+            {
+                "feature": "OnlineSecurity",
+                "display_name": "Online security",
+                "feature_value": "No",
+                "contribution": 0.19285859413596113,
+                "direction": "Risk increasing",
+                "suggested_action": "Assess customer security service requirements."
+            }
+        ],
+        "risk_decreasing_factors": [
+            {
+                "feature": "MonthlyCharges",
+                "display_name": "Monthly charges",
+                "feature_value": "72.10",
+                "contribution": -0.07801419187925783,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "AverageMonthlySpend",
+                "display_name": "Average monthly spending",
+                "feature_value": "72.10",
+                "contribution": -0.07524936759136658,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "StreamingMovies",
+                "display_name": "Movie streaming",
+                "feature_value": "No",
+                "contribution": -0.063458243812643,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "StreamingTV",
+                "display_name": "TV streaming",
+                "feature_value": "No",
+                "contribution": -0.06126780944806523,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            },
+            {
+                "feature": "PhoneService",
+                "display_name": "Phone service",
+                "feature_value": "Yes",
+                "contribution": -0.01300944038515981,
+                "direction": "Risk decreasing",
+                "suggested_action": null
+            }
+        ],
+        "contribution_unit": "calibrated_log_odds"
+    }
+}

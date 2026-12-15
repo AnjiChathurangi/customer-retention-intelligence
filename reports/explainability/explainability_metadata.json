@@ -1,0 +1,22 @@
+{
+    "model_version": "1.0.0",
+    "model_sha256": "3b11c94c1f6c541e2ed1cfeb853e1f344995b067ee486f1e3e7c3943fb78dcaa",
+    "model_name": "gradient_boosting",
+    "explainer": "TreeExplainer",
+    "explained_output": "raw_model_score",
+    "feature_perturbation": "interventional",
+    "shap_version": "0.54.1",
+    "random_state": 42,
+    "background_size": 100,
+    "global_sample_size": 500,
+    "transformed_feature_count": 56,
+    "grouped_feature_count": 26,
+    "expected_value": -1.339502081791787,
+    "calibration_a": -0.9900444288013278,
+    "calibration_b": 0.007120100489457561,
+    "maximum_additivity_error": 2.4446873858607887e-08,
+    "maximum_grouping_error": 8.881784197001252e-16,
+    "importance_rank_correlation": 0.9959615054133012,
+    "explainer_initialization_seconds": 0.017776600001525367,
+    "global_explanation_seconds": 0.5559336000005715
+}
