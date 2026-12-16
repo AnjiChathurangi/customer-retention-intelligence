@@ -379,44 +379,4 @@ class ChurnPredictor:
                 str(result["model_version"])
         }
 
-    def predict_customer(
-        self,
-        customer
-    ):
-
-        if not isinstance(customer, dict):
-
-            raise TypeError(
-                "Customer must be provided "
-                "as a dictionary."
-            )
-
-        customer_df = pd.DataFrame(
-            [customer]
-        )
-
-        result = self.predict_batch(
-            customer_df
-        ).iloc[0]
-
-        return {
-
-            "churn_probability":
-                float(result["churn_probability"]),
-
-            "predicted_churn":
-                int(result["predicted_churn"]),
-
-            "prediction_label":
-                str(result["prediction_label"]),
-
-            "classification_threshold":
-                float(
-                    result["classification_threshold"]
-                ),
-
-            "model_version":
-                str(result["model_version"])
-        }
-
     
