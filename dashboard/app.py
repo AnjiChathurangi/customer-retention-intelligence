@@ -1,6 +1,29 @@
 """Customer Retention Intelligence dashboard entry point."""
 
+import os
+import sys
+
+from pathlib import Path
+
 import streamlit as st
+
+
+PROJECT_ROOT = str(
+    Path(__file__).resolve().parents[1]
+)
+
+if PROJECT_ROOT not in sys.path:
+
+    sys.path.insert(0, PROJECT_ROOT)
+
+
+try:
+
+    st.secrets.get("RETENTION_EMBEDDED_API")
+
+except FileNotFoundError:
+
+    pass
 
 from dashboard.config import DASHBOARD_SETTINGS
 
@@ -100,5 +123,15 @@ navigation = st.navigation({
 
 
 render_sidebar()
+
+if os.getenv("RETENTION_DEMO_MODE") == "1":
+
+    st.info(
+        "Portfolio demonstration: All displayed "
+        "customer records and observed churn labels "
+        "are synthetic. Financial results are "
+        "simulations. Database writes are disabled. "
+        "Please use fictional data for predictions."
+    )
 
 navigation.run()

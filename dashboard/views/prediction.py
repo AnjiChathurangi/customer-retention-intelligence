@@ -2,6 +2,8 @@
 
 import io
 
+import os
+
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -223,7 +225,10 @@ def render_existing_customer(api):
 
         if st.button(
             "Predict and save to database",
-            disabled=not confirm_storage,
+            disabled=(
+                not confirm_storage
+                or os.getenv("RETENTION_DEMO_MODE") == "1"
+            ),
         ):
 
             try:

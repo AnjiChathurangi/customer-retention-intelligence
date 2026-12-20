@@ -2,6 +2,8 @@
 
 import streamlit as st
 
+import os
+
 from dashboard.api_client import (
     RetentionAPIClient,
     APIClientError,
@@ -174,7 +176,17 @@ def render():
 
         st.json(model)
 
-    st.caption(
-        "Source: historical Telco customer churn dataset. "
-        "Historical outcomes are not live customer predictions."
-    )
+    if os.getenv("RETENTION_DEMO_MODE") == "1":
+
+        st.caption(
+            "Source: Synthetic portfolio demonstration "
+            "dataset. Customer outcomes are fictional."
+        )
+
+    else:
+
+        st.caption(
+            "Source: historical Telco customer churn "
+            "dataset. Historical outcomes are not live "
+            "customer predictions."
+        )

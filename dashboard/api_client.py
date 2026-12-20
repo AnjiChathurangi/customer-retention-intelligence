@@ -2,6 +2,8 @@
 
 import httpx
 
+import os
+
 from dashboard.config import DASHBOARD_SETTINGS
 
 
@@ -48,20 +50,47 @@ class RetentionAPIClient:
 
         try:
 
-            with httpx.Client(
-                timeout=self.timeout
-            ) as client:
+            if os.getenv("RETENTION_EMBEDDED_API") == "1":
 
-                response = client.request(
+                from dashboard.embedded_api import (
+                    get_embedded_api,
+                )
+
+                try:
+
+                    backend = get_embedded_api()
+
+                except Exception as exc:
+
+                    raise APIClientError(
+                        "Embedded backend initialization "
+                        "failed. Check deployment settings."
+                    ) from exc
+
+                response = backend.request(
                     method=method,
                     url=url,
                     params=params,
-                    json=payload,
+                    payload=payload,
+                    timeout=self.timeout,
                 )
 
-                response.raise_for_status()
+            else:
 
-                return response.json()
+                with httpx.Client(
+                    timeout=self.timeout
+                ) as client:
+
+                    response = client.request(
+                        method=method,
+                        url=url,
+                        params=params,
+                        json=payload,
+                    )
+
+            response.raise_for_status()
+
+            return response.json()
 
         except httpx.TimeoutException as exc:
 

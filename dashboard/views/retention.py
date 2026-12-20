@@ -2,6 +2,8 @@
 
 import re
 
+import os
+
 import pandas as pd
 import streamlit as st
 
@@ -516,10 +518,14 @@ def render():
 
     mode = st.radio(
         "Campaign workflow",
-        options=[
-            "Existing campaigns",
-            "Create campaign",
-        ],
+        options=(
+            ["Existing campaigns"]
+            if os.getenv("RETENTION_DEMO_MODE") == "1"
+            else [
+                "Existing campaigns",
+                "Create campaign",
+            ]
+        ),
         horizontal=True,
     )
 
