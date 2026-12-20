@@ -131,6 +131,10 @@ jobs:
           python -m alembic current
           python -m alembic check
 
+
+      - name: Prepare synthetic test artifacts
+        run: python -m scripts.ci.prepare_test_artifacts
+
       - name: Run regression tests and coverage
         run: |
           python -m pytest tests/ \
