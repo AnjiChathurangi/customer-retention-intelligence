@@ -1,6 +1,5 @@
 """Customer Retention Intelligence dashboard entry point."""
 
-import os
 import sys
 
 from pathlib import Path
@@ -123,15 +122,5 @@ navigation = st.navigation({
 
 
 render_sidebar()
-
-if os.getenv("RETENTION_DEMO_MODE") == "1":
-
-    st.info(
-        "Portfolio demonstration: All displayed "
-        "customer records and observed churn labels "
-        "are synthetic. Financial results are "
-        "simulations. Database writes are disabled. "
-        "Please use fictional data for predictions."
-    )
 
 navigation.run()
