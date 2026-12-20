@@ -50,8 +50,26 @@ class ChurnExplainer:
 
         predictor=None,
 
-        background_path=EXPLANATION_BACKGROUND_PATH
+        background_path=EXPLANATION_BACKGROUND_PATH,
+
+        explanation_method="interventional"
     ):
+        if explanation_method not in {
+            "interventional",
+            "tree_path_dependent",
+        }:
+
+            raise ValueError(
+                "Unsupported explanation method."
+            )
+
+        self.explanation_method = explanation_method
+
+        self.explanation_version = (
+            "1.1.0"
+            if explanation_method == "tree_path_dependent"
+            else "1.0.0"
+        )
 
         self.predictor = (
 
@@ -86,6 +104,10 @@ class ChurnExplainer:
 
         self.background_data = (
             self._load_background()
+
+            if self.explanation_method == "interventional"
+
+            else None
         )
 
         self.feature_mapping = (
@@ -105,15 +127,26 @@ class ChurnExplainer:
             )
         )
 
-        self.tree_explainer = (
+        if self.explanation_method == "interventional":
 
-            build_tree_explainer(
+            self.tree_explainer = build_tree_explainer(
 
                 classifier=self.classifier,
 
-                background_data=self.background_data
+                background_data=self.background_data,
             )
-        )
+
+        else:
+
+            self.tree_explainer = shap.TreeExplainer(
+
+                model=self.classifier,
+
+                feature_perturbation="tree_path_dependent",
+
+                model_output="raw",
+
+            )
 
 
     def _load_background(self):
@@ -362,6 +395,10 @@ class ChurnExplainer:
                 "model_version": str(
                     prediction["model_version"]
                 ),
+
+                "explanation_method": self.explanation_method,
+
+                "explanation_version": self.explanation_version,
 
                 "reference_log_odds": base_log_odds,
 

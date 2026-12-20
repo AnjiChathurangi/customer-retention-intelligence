@@ -1,0 +1,2 @@
+campaign_id,evaluated_customers,actual_churners_selected,non_churners_selected,actual_churners_not_selected,customers_flagged,flagged_percentage,expected_retained_customers,campaign_cost,remaining_churn_loss,total_cost,no_action_cost,net_savings,roi,roi_percentage,evaluation_type
+1,1409,249,173,125,422,29.95031937544358,74.7,4220.0,89790.0,94010.0,112200.0,18190.0,4.31042654028436,431.042654028436,historical_simulation

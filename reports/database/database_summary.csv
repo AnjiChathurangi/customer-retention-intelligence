@@ -1,0 +1,9 @@
+table_name,record_count
+customers,7043
+customer_snapshots,7043
+prediction_batches,4
+churn_predictions,1412
+prediction_explanations,36712
+retention_campaigns,1
+retention_actions,422
+retention_outcomes,0

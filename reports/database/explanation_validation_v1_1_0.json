@@ -1,0 +1,11 @@
+{
+    "prediction_model_version": "1.0.0",
+    "explanation_version": "1.1.0",
+    "explanation_method": "tree_path_dependent",
+    "validation_partition": "held_out_test",
+    "validation_status": "passed",
+    "validation_scope": "Database prediction explanations",
+    "validated_predictions": 1409,
+    "reconstruction_count": 1409,
+    "maximum_reconstruction_error": 4.85722573273506e-16
+}

@@ -1,0 +1,8 @@
+{
+    "customers_compared": 1409,
+    "maximum_probability_difference": 0.0,
+    "probability_parity": true,
+    "classification_parity": true,
+    "observed_label_parity": true,
+    "retention_selection_parity": true
+}
