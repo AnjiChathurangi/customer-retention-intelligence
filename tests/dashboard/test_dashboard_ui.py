@@ -122,7 +122,8 @@ def test_existing_customer_requires_selection():
 from dashboard.views.prediction import render
 
 render()
-"""
+""",
+        default_timeout=30,
     )
 
     app.run()

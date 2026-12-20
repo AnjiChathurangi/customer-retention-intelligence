@@ -59,3 +59,12 @@ reports/optimization/*.db
 reports/optimization/*.db-journal
 reports/optimization/*.db-wal
 reports/optimization/*.db-shm
+
+# Quality assurance artifacts
+.coverage
+.coverage.*
+htmlcov/
+reports/quality/coverage_html/
+reports/quality/bandit_report.json
+reports/quality/dependency_audit.json
+constraints_qa.txt

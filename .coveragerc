@@ -1,0 +1,22 @@
+[run]
+branch = True
+
+source =
+    src
+    dashboard
+
+omit =
+    */__init__.py
+
+[report]
+show_missing = True
+skip_covered = True
+precision = 2
+fail_under = 80
+
+exclude_lines =
+    pragma: no cover
+    if __name__ == .__main__.:
+
+[html]
+directory = reports/quality/coverage_html

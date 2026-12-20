@@ -541,3 +541,154 @@ def test_invalid_batch_pagination(
     )
 
     assert response.status_code == 422
+
+
+def test_complete_retention_workflow(api_context):
+
+    client = api_context["client"]
+
+    # Retrieve customer features.
+
+    response = client.get(
+        f"{PREFIX}/customers/"
+        f"{api_context['customer_id']}"
+    )
+
+    assert response.status_code == 200
+
+    customer = response.json()
+
+    snapshot = customer["latest_snapshot"]
+
+    features = snapshot["features"]
+
+    assert len(features) == 19
+
+    # Generate a stateless prediction.
+
+    response = client.post(
+        f"{PREFIX}/predictions/single",
+        json=features,
+    )
+
+    assert response.status_code == 200
+
+    prediction = response.json()
+
+    # Generate an individual explanation.
+
+    response = client.post(
+        f"{PREFIX}/explanations/single",
+        json={
+            "customer": features,
+            "top_n": 5,
+        },
+    )
+
+    assert response.status_code == 200
+
+    explanation = response.json()
+
+    assert explanation["churn_probability"] == (
+        pytest.approx(
+            prediction["churn_probability"],
+            abs=1e-12,
+            rel=0,
+        )
+    )
+
+    assert len(
+        explanation["all_feature_contributions"]
+    ) == 26
+
+    assert abs(
+        explanation["reconstruction_error"]
+    ) < 1e-7
+
+    # Persist prediction and explanations.
+
+    stored = create_prediction(api_context)
+
+    assert stored["explanations_inserted"] == 26
+
+    response = client.get(
+        f"{PREFIX}/predictions/"
+        f"{stored['prediction_id']}"
+    )
+
+    assert response.status_code == 200
+
+    persisted = response.json()
+
+    assert persisted["churn_probability"] == (
+        pytest.approx(
+            prediction["churn_probability"],
+            abs=1e-12,
+            rel=0,
+        )
+    )
+
+    assert persisted["predicted_churn"] == (
+        prediction["predicted_churn"]
+    )
+
+    # Verify prediction batch analytics.
+
+    response = client.get(
+        f"{PREFIX}/analytics/batches/"
+        f"{stored['batch_id']}"
+    )
+
+    assert response.status_code == 200
+
+    # Generate retention campaign.
+
+    campaign = create_campaign(
+        api_context,
+        stored["batch_id"],
+    )
+
+    assert campaign["status"] == "draft"
+
+    assert campaign["selected_customers"] == 1
+
+    # Verify planned actions.
+
+    response = client.get(
+        f"{PREFIX}/retention/campaigns/"
+        f"{campaign['campaign_id']}/actions"
+    )
+
+    assert response.status_code == 200
+
+    actions = response.json()
+
+    assert len(actions) == 1
+
+    assert actions[0]["status"] == "planned"
+
+    assert actions[0]["prediction_id"] == (
+        stored["prediction_id"]
+    )
+
+    # Evaluate historical business outcomes.
+
+    response = client.get(
+        f"{PREFIX}/retention/campaigns/"
+        f"{campaign['campaign_id']}/evaluation",
+        params={
+            "batch_id": stored["batch_id"],
+        },
+    )
+
+    assert response.status_code == 200
+
+    evaluation = response.json()
+
+    assert evaluation["evaluation_type"] == (
+        "historical_simulation"
+    )
+
+    assert evaluation["net_savings"] == (
+        pytest.approx(80.0)
+    )

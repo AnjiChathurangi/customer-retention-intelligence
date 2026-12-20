@@ -1,0 +1,108 @@
+{
+    "generated_at": "2026-12-20T11:15:29.134671+00:00",
+    "model_information": {
+        "model_name": "gradient_boosting",
+        "model_version": "1.0.0",
+        "classification_threshold": 0.35,
+        "feature_set": "enhanced",
+        "raw_feature_count": 19,
+        "raw_features": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "tenure",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod",
+            "MonthlyCharges",
+            "TotalCharges"
+        ],
+        "explanation_method": "tree_path_dependent",
+        "explanation_version": "1.1.0"
+    },
+    "benchmark_type": "sequential_local_api_requests",
+    "results": [
+        {
+            "operation": "single_prediction",
+            "repetitions": 50,
+            "records_per_request": 1,
+            "mean_ms": 372.3471060002339,
+            "median_ms": 338.44685000076424,
+            "p95_ms": 513.5908849981205,
+            "minimum_ms": 312.0956000057049,
+            "maximum_ms": 665.9245000046212,
+            "requests_per_second": 2.685666099951833,
+            "records_per_second": 2.685666099951833
+        },
+        {
+            "operation": "batch_prediction_100",
+            "repetitions": 20,
+            "records_per_request": 100,
+            "mean_ms": 351.0333900027035,
+            "median_ms": 347.44530000170926,
+            "p95_ms": 393.27167500960064,
+            "minimum_ms": 320.2806000044802,
+            "maximum_ms": 455.84199999575503,
+            "requests_per_second": 2.8487318542327222,
+            "records_per_second": 284.8731854232722
+        },
+        {
+            "operation": "batch_prediction_1000",
+            "repetitions": 10,
+            "records_per_request": 1000,
+            "mean_ms": 373.06158000137657,
+            "median_ms": 373.0740000028163,
+            "p95_ms": 386.4031250021071,
+            "minimum_ms": 352.25169999466743,
+            "maximum_ms": 387.7052000025287,
+            "requests_per_second": 2.6805226096890227,
+            "records_per_second": 2680.5226096890224
+        },
+        {
+            "operation": "single_explanation",
+            "repetitions": 50,
+            "records_per_request": 1,
+            "mean_ms": 442.0075199997518,
+            "median_ms": 392.88254999701167,
+            "p95_ms": 457.5015050017099,
+            "minimum_ms": 353.801300007035,
+            "maximum_ms": 2711.75069999299,
+            "requests_per_second": 2.262404947319814,
+            "records_per_second": 2.262404947319814
+        },
+        {
+            "operation": "customer_overview",
+            "repetitions": 30,
+            "records_per_request": 1,
+            "mean_ms": 326.0699533323835,
+            "median_ms": 317.699849998462,
+            "p95_ms": 373.39747999649256,
+            "minimum_ms": 297.5006999913603,
+            "maximum_ms": 387.5446999882115,
+            "requests_per_second": 3.066826580554748,
+            "records_per_second": 3.066826580554748
+        },
+        {
+            "operation": "prediction_batch_listing",
+            "repetitions": 30,
+            "records_per_request": 1,
+            "mean_ms": 578.7873566679384,
+            "median_ms": 602.9581000038888,
+            "p95_ms": 675.2956550037197,
+            "minimum_ms": 310.44240000483114,
+            "maximum_ms": 690.0826999917626,
+            "requests_per_second": 1.7277502496892299,
+            "records_per_second": 1.7277502496892299
+        }
+    ]
+}

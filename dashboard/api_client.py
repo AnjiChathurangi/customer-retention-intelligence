@@ -75,9 +75,16 @@ class RetentionAPIClient:
 
             try:
 
-                detail = exc.response.json().get(
-                    "detail",
-                    "API request failed.",
+                error_payload = exc.response.json()
+
+                detail = (
+                    error_payload.get(
+                        "detail",
+                        "API request failed.",
+                    )
+
+                    if isinstance(error_payload, dict)
+                    else "API request failed."
                 )
 
             except ValueError:

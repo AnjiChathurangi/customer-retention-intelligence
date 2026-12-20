@@ -1,0 +1,5 @@
+-r requirements.txt
+
+bandit==1.9.4
+coverage==7.18.0
+pytest-cov==7.1.0

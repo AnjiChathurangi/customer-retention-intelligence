@@ -265,3 +265,36 @@ def test_non_json_error_response(api, mock_transport):
         api.get_health()
 
     assert exc.value.status_code == 502
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        [],
+        ["Unexpected error"],
+        "Unexpected error",
+        123,
+        None,
+    ],
+)
+def test_non_dictionary_error_payload(
+    api,
+    mock_transport,
+    payload,
+):
+
+    mock_transport(
+        lambda request: httpx.Response(
+            500,
+            json=payload,
+        )
+    )
+
+    with pytest.raises(APIClientError) as exc:
+
+        api.get_health()
+
+    assert exc.value.status_code == 500
+
+    assert str(exc.value) == "API request failed."
+
+
