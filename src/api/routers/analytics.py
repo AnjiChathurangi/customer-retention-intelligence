@@ -12,6 +12,10 @@ from fastapi import (
     Query,
 )
 
+from sqlalchemy import select, func
+
+from src.api.config import API_SETTINGS
+
 from sqlalchemy.orm import Session
 
 from src.api.dependencies import get_db_session
@@ -83,6 +87,56 @@ def customer_overview(
         session
     )
 
+@router.get("/batches")
+def list_prediction_batches(
+    session: DatabaseSession,
+
+    offset: Annotated[
+        int,
+        Query(ge=0),
+    ] = 0,
+
+    limit: Annotated[
+        int,
+        Query(ge=1, le=API_SETTINGS.max_page_size),
+    ] = 100,
+):
+
+    condition = PredictionBatch.status == "completed"
+
+    statement = (
+        select(PredictionBatch)
+        .where(condition)
+        .order_by(PredictionBatch.id.desc())
+        .offset(offset)
+        .limit(limit)
+    )
+
+    batches = session.scalars(statement).all()
+
+    total = session.scalar(
+        select(func.count())
+        .select_from(PredictionBatch)
+        .where(condition)
+    )
+
+    return {
+        "total": total,
+        "offset": offset,
+        "limit": limit,
+        "batches": [
+            {
+                "id": batch.id,
+                "batch_name": batch.batch_name,
+                "status": batch.status,
+                "model_version": batch.model_version,
+                "total_records": batch.total_records,
+                "successful_records": batch.successful_records,
+                "created_at": batch.created_at,
+            }
+            for batch in batches
+        ],
+    }
 
 @router.get("/batches/{batch_id}")
 def batch_overview(

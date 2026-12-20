@@ -224,6 +224,8 @@ Detailed documentation: [Advanced Models](advanced_models.md)
 - Database integration testing.
 - Database documentation and validation reports.
 
+**Documentation:** [Database Integration](database_integration.md)
+
 
 ### Phase 12 — Backend API Development
 
@@ -235,3 +237,22 @@ Detailed documentation: [Advanced Models](advanced_models.md)
 - Centralized error handling.
 - Automated API and database integration testing.
 - API documentation and validation scripts.
+
+**Documentation:** [Backend API Development](backend_api.md)
+
+
+## Phase 13 — Interactive Dashboard Development
+
+- Streamlit frontend architecture and modular navigation.
+- Reusable REST API client and error handling.
+- Executive customer analytics dashboard.
+- Customer exploration and snapshot history.
+- Prediction batch selection and customer risk analytics.
+- Individual and CSV batch churn prediction.
+- Interactive SHAP explanations and retention recommendations.
+- Retention campaign planning and financial simulation.
+- Session state management and reusable visualization components.
+- Automated dashboard and API integration testing.
+- Dashboard technical documentation.
+
+**Documentation:** [Interactive Dashboard](interactive_dashboard.md)

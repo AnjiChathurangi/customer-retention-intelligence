@@ -419,3 +419,125 @@ def test_invalid_campaign_assumptions(api_context):
     )
 
     assert response.status_code == 422
+
+def test_prediction_batch_listing(api_context):
+
+    prediction = create_prediction(api_context)
+
+    response = api_context["client"].get(
+        f"{PREFIX}/analytics/batches"
+    )
+
+    assert response.status_code == 200
+
+    result = response.json()
+
+    assert result["total"] >= 1
+
+    batches = {
+        batch["id"]: batch
+        for batch in result["batches"]
+    }
+
+    batch = batches[prediction["batch_id"]]
+
+    assert batch["status"] == "completed"
+
+    assert batch["successful_records"] == 1
+
+    assert batch["model_version"] == "1.0.0"
+
+
+def test_prediction_batch_pagination(api_context):
+
+    first = create_prediction(api_context)
+
+    second = create_prediction(api_context)
+
+    response = api_context["client"].get(
+        f"{PREFIX}/analytics/batches",
+        params={
+            "offset": 0,
+            "limit": 1,
+        },
+    )
+
+    assert response.status_code == 200
+
+    result = response.json()
+
+    assert len(result["batches"]) == 1
+
+    assert result["batches"][0]["id"] == (
+        second["batch_id"]
+    )
+
+    response = api_context["client"].get(
+        f"{PREFIX}/analytics/batches",
+        params={
+            "offset": 1,
+            "limit": 1,
+        },
+    )
+
+    assert response.status_code == 200
+
+    assert response.json()["batches"][0]["id"] == (
+        first["batch_id"]
+    )
+
+
+def test_prediction_batch_excludes_pending(api_context):
+
+    from src.database.models import PredictionBatch
+
+    with api_context["factory"]() as session:
+
+        batch = PredictionBatch(
+            batch_name="Pending test batch",
+            status="pending",
+            model_version="1.0.0",
+            total_records=1,
+            successful_records=0,
+            failed_records=0,
+        )
+
+        session.add(batch)
+
+        session.flush()
+
+        pending_id = batch.id
+
+        session.commit()
+
+    response = api_context["client"].get(
+        f"{PREFIX}/analytics/batches"
+    )
+
+    assert response.status_code == 200
+
+    assert pending_id not in {
+        batch["id"]
+        for batch in response.json()["batches"]
+    }
+
+
+@pytest.mark.parametrize(
+    "params",
+    [
+        {"offset": -1},
+        {"limit": 0},
+        {"limit": 101},
+    ],
+)
+def test_invalid_batch_pagination(
+    api_context,
+    params,
+):
+
+    response = api_context["client"].get(
+        f"{PREFIX}/analytics/batches",
+        params=params,
+    )
+
+    assert response.status_code == 422

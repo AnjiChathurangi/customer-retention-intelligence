@@ -91,6 +91,7 @@ All versioned endpoints use the `/api/v1` prefix.
 | GET | /retention/campaigns/{campaign_id} | Campaign details |
 | GET | /retention/campaigns/{campaign_id}/actions | Campaign actions |
 | GET | /retention/campaigns/{campaign_id}/evaluation | Historical campaign simulation |
+| GET | `/api/v1/analytics/batches` | List completed prediction batches with pagination |
 
 ## Prediction Model
 
