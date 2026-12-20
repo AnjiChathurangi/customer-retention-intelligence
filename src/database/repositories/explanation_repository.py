@@ -17,7 +17,9 @@ class ExplanationRepository:
             return 0
 
         self.session.execute(
-            insert(PredictionExplanation),
+            insert(PredictionExplanation).execution_options(
+                render_nulls=True
+            ),
             records,
         )
 
