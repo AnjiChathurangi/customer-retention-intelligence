@@ -223,3 +223,15 @@ Detailed documentation: [Advanced Models](advanced_models.md)
 - Customer risk analytics and retention campaigns.
 - Database integration testing.
 - Database documentation and validation reports.
+
+
+### Phase 12 — Backend API Development
+
+- FastAPI application architecture and lifecycle management.
+- Pydantic request and response schemas.
+- Customer and prediction endpoints.
+- Explainability and business analytics endpoints.
+- Retention campaign management endpoints.
+- Centralized error handling.
+- Automated API and database integration testing.
+- API documentation and validation scripts.
