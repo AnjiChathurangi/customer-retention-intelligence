@@ -26,7 +26,38 @@ jobs:
 
     runs-on: ubuntu-latest
 
-    timeout-minutes: 20
+    timeout-minutes: 30
+
+    services:
+
+      postgres:
+
+        image: postgres:18
+
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_admin_password
+          POSTGRES_DB: customer_retention_test
+
+        ports:
+          - 5432:5432
+
+        options: >-
+          --health-cmd "pg_isready -U postgres -d customer_retention_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DB_HOST: "127.0.0.1"
+      DB_PORT: "5432"
+      DB_NAME: customer_retention_test
+      DB_SCHEMA: retention
+      DB_USER: retention_app
+      DB_PASSWORD: ci_app_password
+      DB_MIGRATION_USER: retention_owner
+      DB_MIGRATION_PASSWORD: ci_owner_password
+      RUN_DB_INTEGRATION_TESTS: "1"
 
     steps:
 
@@ -62,3 +93,67 @@ jobs:
 
       - name: Dependency vulnerability audit
         run: python -m pip_audit
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Initialize test database
+        env:
+          PGPASSWORD: ci_admin_password
+        run: |
+          psql \
+            -h 127.0.0.1 \
+            -p 5432 \
+            -U postgres \
+            -d customer_retention_test \
+            -v ON_ERROR_STOP=1 \
+            -f scripts/ci/bootstrap_database.sql
+
+      - name: Apply database migrations
+        run: python -m alembic upgrade head
+
+      - name: Grant application permissions
+        env:
+          PGPASSWORD: ci_owner_password
+        run: |
+          psql \
+            -h 127.0.0.1 \
+            -p 5432 \
+            -U retention_owner \
+            -d customer_retention_test \
+            -v ON_ERROR_STOP=1 \
+            -f scripts/ci/grant_permissions.sql
+
+      - name: Verify database migrations
+        run: |
+          python -m alembic current
+          python -m alembic check
+
+      - name: Run regression tests and coverage
+        run: |
+          python -m pytest tests/ \
+            -q \
+            --cov=src \
+            --cov=dashboard \
+            --cov-report=term-missing \
+            --cov-report=html:reports/quality/coverage_html \
+            --cov-report=json:reports/quality/coverage.json \
+            --cov-report=xml:reports/quality/coverage.xml \
+            --cov-fail-under=80 \
+            --junitxml=reports/quality/test_results.xml \
+            --tb=short
+
+      - name: Upload quality reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: software-quality-reports
+          path: |
+            reports/quality/coverage_html/
+            reports/quality/coverage.json
+            reports/quality/coverage.xml
+            reports/quality/test_results.xml
+          retention-days: 14
+          if-no-files-found: warn

@@ -1,0 +1,76 @@
+{
+    "model_name": "gradient_boosting",
+    "model_version": "1.0.0",
+    "feature_set": "enhanced",
+    "parameters": {
+        "n_estimators": 350,
+        "learning_rate": 0.10192522887914629,
+        "max_depth": 1,
+        "min_samples_split": 7,
+        "min_samples_leaf": 10,
+        "subsample": 0.9795894521992432
+    },
+    "calibration_method": "sigmoid",
+    "calibration_n_splits": 3,
+    "classification_threshold": 0.35,
+    "optimization_average_precision": 0.6707140415698426,
+    "study_name": "gradient_boosting_optimization_v1",
+    "random_state": 42,
+    "business_assumptions": {
+        "churn_loss": 300.0,
+        "contact_cost": 10.0,
+        "success_rate": 0.3,
+        "capacity": 0.3
+    },
+    "created_at": "2026-12-14T05:59:35.847143+00:00",
+    "training_records": 5634,
+    "test_records": 1409,
+    "raw_feature_count": 19,
+    "raw_feature_names": [
+        "gender",
+        "SeniorCitizen",
+        "Partner",
+        "Dependents",
+        "tenure",
+        "PhoneService",
+        "MultipleLines",
+        "InternetService",
+        "OnlineSecurity",
+        "OnlineBackup",
+        "DeviceProtection",
+        "TechSupport",
+        "StreamingTV",
+        "StreamingMovies",
+        "Contract",
+        "PaperlessBilling",
+        "PaymentMethod",
+        "MonthlyCharges",
+        "TotalCharges"
+    ],
+    "training_seconds": 7.659859300000107,
+    "model_size_mb": 0.040785789489746094,
+    "model_sha256": "3b11c94c1f6c541e2ed1cfeb853e1f344995b067ee486f1e3e7c3943fb78dcaa",
+    "software_versions": {
+        "python": "3.12.3",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "joblib": "1.6.0",
+        "optuna": "5.1.0"
+    },
+    "test_classification_metrics": {
+        "accuracy": 0.7714691270404542,
+        "balanced_accuracy": 0.755648557183084,
+        "precision": 0.5532786885245902,
+        "recall": 0.7219251336898396,
+        "f1": 0.6264501160092807,
+        "roc_auc": 0.847291327598233,
+        "average_precision": 0.6714943295048554
+    },
+    "test_probability_metrics": {
+        "brier_score": 0.134622904088025,
+        "log_loss": 0.41355962545924163,
+        "roc_auc": 0.847291327598233,
+        "average_precision": 0.6714943295048554
+    }
+}

@@ -26,9 +26,14 @@ Thumbs.db
 # Generated datasets
 data/processed/*
 
-# Trained model artifacts
+# Generated model artifacts
 models/*
+
+# Versioned production model artifacts
 !models/.gitkeep
+!models/churn_model.joblib
+!models/model_metadata.json
+!models/explanation_background.json
 
 # MLflow experiment artifacts
 mlruns/
