@@ -271,3 +271,50 @@ Detailed documentation: [Advanced Models](advanced_models.md)
 - Documented quality assurance procedures, results and limitations.
 
 **Documentation:** [Software Quality Assurance](software_quality.md)
+
+## Phase 15 — Cloud Deployment and CI/CD
+
+- Implemented GitHub Actions automated quality assurance.
+- Configured PostgreSQL integration testing in CI.
+- Established an 80% minimum code coverage threshold.
+- Provisioned a Neon cloud PostgreSQL database.
+- Configured database roles, permissions and migrations.
+- Generated 300 synthetic demonstration customers.
+- Persisted 300 predictions and 7,800 SHAP explanations.
+- Initialized a demonstration retention campaign.
+- Implemented public demonstration write restrictions.
+- Integrated FastAPI through an embedded ASGI transport.
+- Deployed the application on Streamlit Community Cloud.
+- Validated the deployed dashboard and inference services.
+- Protected database credentials through cloud secrets.
+
+**Live application:**
+https://customer-retention-intelligence-app.streamlit.app/
+
+**Deployment decision:** Streamlit Community Cloud
+and Neon PostgreSQL were selected to avoid paid hosting
+and local virtualization requirements. FastAPI runs
+internally within the cloud application and remains
+independently runnable during local development.
+
+## Phase 16 — Documentation and Portfolio Preparation
+
+- Finalized the professional GitHub README.
+- Documented the end-to-end system architecture.
+- Added application screenshots and public demonstration links.
+- Completed cloud deployment documentation.
+- Created the production model card.
+- Documented project limitations and future improvements.
+- Prepared CV and portfolio descriptions.
+- Prepared technical interview discussion topics.
+
+## Final Project Status
+
+All 16 project development phases have been completed.
+
+The platform integrates machine learning, explainable AI,
+database engineering, backend API development, business
+intelligence, automated quality assurance and cloud deployment.
+
+**Live demonstration:**
+https://customer-retention-intelligence-app.streamlit.app/
