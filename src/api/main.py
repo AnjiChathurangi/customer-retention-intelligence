@@ -4,6 +4,11 @@ from contextlib import asynccontextmanager
 
 import logging
 
+import os
+
+from fastapi import Request
+from fastapi.responses import JSONResponse
+
 from threading import Lock
 
 from fastapi import FastAPI
@@ -161,6 +166,48 @@ def create_app() -> FastAPI:
     )
 
     register_exception_handlers(application)
+
+    if os.getenv("RETENTION_DEMO_MODE", "0") == "1":
+
+        stateless_endpoints = {
+            f"{API_SETTINGS.api_prefix}/predictions/single",
+            f"{API_SETTINGS.api_prefix}/predictions/batch",
+            f"{API_SETTINGS.api_prefix}/explanations/single",
+        }
+
+        @application.middleware("http")
+        async def protect_demo_database(
+            request: Request,
+            call_next,
+        ):
+
+            read_only_request = request.method in {
+                "GET", "HEAD", "OPTIONS"
+            }
+
+            stateless_request = (
+                request.method == "POST"
+                and request.url.path in stateless_endpoints
+            )
+
+            if not (
+                read_only_request or stateless_request
+            ):
+
+                return JSONResponse(
+                    status_code=403,
+                    content={
+                        "detail": (
+                            "Persistent database changes "
+                            "are disabled in the public "
+                            "demonstration."
+                        )
+                    },
+                )
+
+            return await call_next(request)
+
+
 
     for router_module in [
 

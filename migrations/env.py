@@ -27,6 +27,8 @@ ALLOWED_DATABASES = {
     "customer_retention",
 
     "customer_retention_test",
+
+    "customer_retention_demo",
 }
 
 

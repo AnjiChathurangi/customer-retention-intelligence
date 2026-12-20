@@ -1,11 +1,18 @@
 import pandas as pd
 
+import os
+
 from sqlalchemy import text
 
 
 def get_customer_overview(session):
 
     """Retrieve customer population statistics."""
+
+    data_source = os.getenv(
+        "RETENTION_DATA_SOURCE",
+        "telco_customer_churn_v1",
+    )
 
     query = text("""
         SELECT
@@ -27,12 +34,19 @@ def get_customer_overview(session):
 
         FROM retention.customer_snapshots
 
-        WHERE data_source = 'telco_customer_churn_v1'
+        WHERE data_source = :data_source
     """)
 
-    return dict(
-        session.execute(query).mappings().one()
+    result = dict(
+        session.execute(
+            query,
+            {"data_source": data_source},
+        ).mappings().one()
     )
+
+    result["data_source"] = data_source
+
+    return result
 
 
 def get_batch_overview(session, batch_id):
