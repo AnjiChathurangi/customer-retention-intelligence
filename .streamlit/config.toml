@@ -1,18 +1,17 @@
 [theme]
-primaryColor = "#0D9488"
 font = "sans serif"
 
 [theme.light]
-primaryColor = "#0D9488"
-backgroundColor = "#F8FAFC"
-secondaryBackgroundColor = "#E2E8F0"
-textColor = "#0F172A"
+primaryColor = "#168E83"
+backgroundColor = "#EBEFEE"
+secondaryBackgroundColor = "#DCE4E3"
+textColor = "#334155"
 
 [theme.dark]
-primaryColor = "#2DD4BF"
-backgroundColor = "#0F172A"
-secondaryBackgroundColor = "#1E293B"
-textColor = "#F1F5F9"
+primaryColor = "#65C9BA"
+backgroundColor = "#343C44"
+secondaryBackgroundColor = "#424D56"
+textColor = "#E0E5E9"
 
 [server]
 address = "127.0.0.1"

@@ -1,5 +1,7 @@
 """Reusable business intelligence visualizations."""
 
+import streamlit as st
+
 import plotly.express as px
 
 from dashboard.config import DASHBOARD_SETTINGS
@@ -11,6 +13,18 @@ import plotly.graph_objects as go
 
 def format_chart(figure, height=350):
 
+    is_dark = st.context.theme.type == "dark"
+
+    text_color = (
+        "#E0E5E9" if is_dark
+        else "#334155"
+    )
+
+    grid_color = (
+        "#56636D" if is_dark
+        else "#CBD5D9"
+    )
+
     figure.update_layout(
         height=height,
         margin=dict(l=15, r=15, t=45, b=15),
@@ -19,8 +33,19 @@ def format_chart(figure, height=350):
         font=dict(
             family="Arial",
             size=13,
+            color=text_color,
         ),
         legend_title_text="",
+    )
+
+    figure.update_xaxes(
+        tickfont=dict(color=text_color),
+        gridcolor=grid_color,
+    )
+
+    figure.update_yaxes(
+        tickfont=dict(color=text_color),
+        gridcolor=grid_color,
     )
 
     return figure
@@ -77,8 +102,8 @@ def customer_risk_chart(dataframe):
         color="churn_probability",
         color_continuous_scale=[
             "#FCD34D",
-            "#F97316",
-            "#DC2626",
+            "#E99A50",
+            "#DE706A",
         ],
         range_color=[0, 1],
         labels={
@@ -147,9 +172,9 @@ def probability_gauge(probability, threshold):
                 },
                 "bar": {
                     "color": (
-                        "#DC2626"
+                        "#DE706A"
                         if probability >= threshold
-                        else "#0D9488"
+                        else "#169C8D"
                     ),
                 },
                 "steps": [
@@ -221,8 +246,8 @@ def local_contribution_chart(contributions):
         orientation="h",
         title="Individual customer risk contributions",
         color_discrete_map={
-            "Risk increasing": "#DC2626",
-            "Risk decreasing": "#0D9488",
+            "Risk increasing": "#DE706A",
+            "Risk decreasing": "#169C8D",
             "Neutral": "#94A3B8",
         },
         labels={
@@ -238,7 +263,7 @@ def local_contribution_chart(contributions):
 
     figure.add_vline(
         x=0,
-        line_color="#64748B",
+        line_color="#94A3B8",
         line_width=1,
     )
 
@@ -267,7 +292,7 @@ def campaign_cost_chart(no_action_cost, campaign_total_cost):
         ],
         color_discrete_map={
             "Without retention": "#F59E0B",
-            "With retention": "#0D9488",
+            "With retention": "#169C8D",
         },
     )
 

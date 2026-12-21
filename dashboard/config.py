@@ -25,11 +25,11 @@ class DashboardSettings:
 
     max_page_size: int = 100
 
-    primary_color: str = "#0D9488"
+    primary_color: str = "#169C8D"
 
-    churn_color: str = "#F59E0B"
+    churn_color: str = "#E9A23B"
 
-    retained_color: str = "#0D9488"
+    retained_color: str = "#169C8D"
 
 
 DASHBOARD_SETTINGS = DashboardSettings()
